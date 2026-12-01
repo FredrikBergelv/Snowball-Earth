@@ -225,14 +225,16 @@ for i, solar in enumerate(solar_values):
     T_global = global_temperatures[solar]
     T_global = np.insert(T_global, 0, control_temperature, axis=0)
     time = np.insert(time, 0, 1850, axis=0)
+    #time = np.round(time,0) + (np.round(time,2)-np.round(time,0)) / 0.12 
     
-    overlap_year = 1880
+    overlap_year = 1880 
 
     ds_recovery = global_recovery_datasets[solar]
     time_recovery = ds_recovery["time"].values / 1e4 + 30
     T_global_recovery = global_temperatures_recovery[solar]
-    T_global_recovery = np.insert(T_global_recovery, 0, T_global.values[overlap_year-1850], axis=0)
-    time_recovery = np.insert(time_recovery, 0, time[overlap_year-1850], axis=0)
+    T_global_recovery = np.insert(T_global_recovery, 0, T_global.values[int(overlap_year)-1850], axis=0)
+    time_recovery = np.insert(time_recovery, 0, time[int(overlap_year)-1850], axis=0)
+    #time_recovery = np.round(time_recovery,0) + (np.round(time_recovery,2)-np.round(time_recovery,0)) / 0.12 
  
     ax.plot(time, T_global.values, color=f"C{i}", label=f"{solar}%")
     ax.plot(time_recovery, T_global_recovery.values, color=f"C{i}", linestyle="--" )

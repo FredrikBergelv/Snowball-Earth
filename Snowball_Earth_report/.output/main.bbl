@@ -1,4 +1,4 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -20,9 +20,16 @@ Joseph Kirschvink.
 \newblock Late {{Proterozoic}} low-latitude global glaciation: The {{Snowball Earth}}.
 \newblock In \emph{The {{Proterozoic Biosphere}}: {{A Multidisciplinary Study}}}. Cambridge University Press, 1992.
 
-\bibitem[{Model Development Team Max-Planck-Institut f\"ur Meterologie}(2024)]{MPI-ESM}
-{Model Development Team Max-Planck-Institut f\"ur Meterologie}.
-\newblock {{MPI-ESM}} 1.2.01p7, 2024.
+\bibitem[Mauritsen et~al.(2019)Mauritsen, Bader, Becker, Behrens, Bittner, Brokopf, Brovkin, Claussen, Crueger, Esch, Fast, Fiedler, Fl{\"a}schner, Gayler, Giorgetta, Goll, Haak, Hagemann, Hedemann, Hohenegger, Ilyina, Jahns, {Jimen{\'e}z-de-la-Cuesta}, Jungclaus, Kleinen, Kloster, Kracher, Kinne, Kleberg, Lasslop, Kornblueh, Marotzke, Matei, Meraner, Mikolajewicz, Modali, M{\"o}bis, M{\"u}ller, Nabel, Nam, Notz, Nyawira, Paulsen, Peters, Pincus, Pohlmann, Pongratz, Popp, Raddatz, Rast, Redler, Reick, Rohrschneider, Schemann, Schmidt, Schnur, Schulzweida, Six, Stein, Stemmler, Stevens, {von Storch}, Tian, Voigt, Vrese, Wieners, Wilkenskjeld, Winkler, and Roeckner]{Mauritsen2019}
+Thorsten Mauritsen, J{\"u}rgen Bader, Tobias Becker, J{\"o}rg Behrens, Matthias Bittner, Renate Brokopf, Victor Brovkin, Martin Claussen, Traute Crueger, Monika Esch, Irina Fast, Stephanie Fiedler, Dagmar Fl{\"a}schner, Veronika Gayler, Marco Giorgetta, Daniel~S. Goll, Helmuth Haak, Stefan Hagemann, Christopher Hedemann, Cathy Hohenegger, Tatiana Ilyina, Thomas Jahns, Diego {Jimen{\'e}z-de-la-Cuesta}, Johann Jungclaus, Thomas Kleinen, Silvia Kloster, Daniela Kracher, Stefan Kinne, Deike Kleberg, Gitta Lasslop, Luis Kornblueh, Jochem Marotzke, Daniela Matei, Katharina Meraner, Uwe Mikolajewicz, Kameswarrao Modali, Benjamin M{\"o}bis, Wolfgang~A. M{\"u}ller, Julia E. M.~S. Nabel, Christine C.~W. Nam, Dirk Notz, Sarah-Sylvia Nyawira, Hanna Paulsen, Karsten Peters, Robert Pincus, Holger Pohlmann, Julia Pongratz, Max Popp, Thomas~J{\"u}rgen Raddatz, Sebastian Rast, Rene Redler, Christian~H. Reick, Tim Rohrschneider, Vera Schemann, Hauke Schmidt, Reiner Schnur, Uwe Schulzweida, Katharina~D. Six, Lukas Stein, Irene Stemmler, Bjorn Stevens, Jin-Song {von Storch}, Fangxing Tian, Aiko Voigt, Philipp Vrese, Karl-Hermann Wieners, Stiig Wilkenskjeld, Alexander Winkler, and Erich Roeckner.
+\newblock Developments in the {{MPI-M Earth System Model}} version 1.2 ({{MPI-ESM1}}.2) and {{Its Response}} to {{Increasing CO2}}.
+\newblock \emph{Journal of Advances in Modeling Earth Systems}, 11\penalty0 (4):\penalty0 998--1038, 2019.
+\newblock ISSN 1942-2466.
+\newblock \doi{10.1029/2018MS001400}.
+
+\bibitem[Renoult(2023)]{Renoult2023}
+Martin Renoult.
+\newblock Simulation outputs for the manuscript "{{Snowball Earth}} transitions from {{Last Glacial Maximum}} conditions provide an independent upper limit on {{Earth}}'s climate sensitivity", July 2023.
 
 \bibitem[Renoult et~al.(2026)Renoult, Sagoo, H{\"o}rner, and Mauritsen]{Renoult2026}
 Martin Renoult, Navjit Sagoo, Johannes H{\"o}rner, and Thorsten Mauritsen.
@@ -30,5 +37,26 @@ Martin Renoult, Navjit Sagoo, Johannes H{\"o}rner, and Thorsten Mauritsen.
 \newblock \emph{Earth System Dynamics}, 17\penalty0 (2):\penalty0 303--318, March 2026.
 \newblock ISSN 2190-4987.
 \newblock \doi{10.5194/esd-17-303-2026}.
+
+\bibitem[Voigt and Abbot(2012)]{Voigt2012}
+A.~Voigt and D.~S. Abbot.
+\newblock Sea-ice dynamics strongly promote {{Snowball Earth}} initiation and destabilize tropical sea-ice margins.
+\newblock \emph{Climate of the Past}, 8\penalty0 (6):\penalty0 2079--2092, December 2012.
+\newblock ISSN 1814-9324.
+\newblock \doi{10.5194/cp-8-2079-2012}.
+
+\bibitem[Voigt et~al.(2011)Voigt, Abbot, Pierrehumbert, and Marotzke]{Voigt2011}
+A.~Voigt, D.~S. Abbot, R.~T. Pierrehumbert, and J.~Marotzke.
+\newblock Initiation of a {{Marinoan Snowball Earth}} in a state-of-the-art atmosphere-ocean general circulation model.
+\newblock \emph{Climate of the Past}, 7\penalty0 (1):\penalty0 249--263, March 2011.
+\newblock ISSN 1814-9324.
+\newblock \doi{10.5194/cp-7-249-2011}.
+
+\bibitem[Voigt and Marotzke(2010)]{Voigt2010}
+Aiko Voigt and Jochem Marotzke.
+\newblock The transition from the present-day climate to a modern {{Snowball Earth}}.
+\newblock \emph{Climate Dynamics}, 35\penalty0 (5):\penalty0 887--905, October 2010.
+\newblock ISSN 1432-0894.
+\newblock \doi{10.1007/s00382-009-0633-5}.
 
 \end{thebibliography}

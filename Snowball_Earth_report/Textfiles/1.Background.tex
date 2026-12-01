@@ -6,5 +6,19 @@ According to \citet{Renoult2026} the snowball Earth occurs using a MPI-ESM 1.2.0
 \textbf{research question or hypothesis}
 
 \subsection{Background}
+\begin{equation}
+    \Psi(\phi,p)=\frac{2\pi a\cos\phi}{g}\int_0^p \overline{v}(\phi,p')\,dp'
+\end{equation}
+Here, $a=6.371\times10^6$ m is Earth's radius, $g=9.80665$ m s$^{-2}$ is gravitational acceleration, $\phi$ is latitude, $p$ is pressure, and $\overline{v}$ is the zonal-mean meridional wind.
+
+\begin{equation}
+    h = c_p T + L_v q + \Phi + \frac{1}{2}(u^2 + v^2)
+\end{equation}
+Here, $c_p=1004$ J kg$^{-1}$ K$^{-1}$ is the specific heat capacity of air at constant pressure, $L_v=2.5\times10^6$ J kg$^{-1}$ is the latent heat of vaporisation, $T$ is temperature, $q$ is specific humidity, $\Phi$ is geopotential, and $u$ and $v$ are the zonal and meridional wind components, respectively.
+
+\begin{equation}
+    F(\phi) = \frac{2\pi a \cos\phi}{g} \int_{0}^{p_s} \overline{v(h-h_{\mathrm{ref}})} \, dp
+\end{equation}
+Here, $a$ is Earth's radius, $g$ is gravitational acceleration, $\phi$ is latitude, $p_s$ is surface pressure, $v$ is meridional wind, $h$ is atmospheric energy per unit mass, and $h_{\mathrm{ref}}=c_p(273.15\,\mathrm{K})$ is the reference enthalpy.
 
 \citet{Fourier1824}

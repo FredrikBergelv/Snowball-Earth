@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  21 NOV 2026 17:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  1 DEC 2026 21:31
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -951,7 +951,7 @@ File: translations-basic-dictionary-english.trsl (english translation file `tran
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 12.
 \c@lstlisting=\count408
  (./Other/Title.tex
-<Figures/logo_MISU_EN.pdf, id=35, 590.76207pt x 629.01883pt>
+<Figures/logo_MISU_EN.pdf, id=43, 590.76207pt x 629.01883pt>
 File: Figures/logo_MISU_EN.pdf Graphic file (type pdf)
 <use Figures/logo_MISU_EN.pdf>
 Package pdftex.def Info: Figures/logo_MISU_EN.pdf  used on input line 44.
@@ -966,26 +966,42 @@ Overfull \hbox (143.54411pt too wide) in paragraph at lines 44--44
 
 [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./Figures/logo_MISU_EN.pdf>]) (./Textfiles/1.Background.tex) (./Textfiles/2.Methodology.tex) (./Textfiles/3.Results.tex
-<../plots/sea_ice_comparison.png, id=73, 640.3122pt x 376.0449pt>
-File: ../plots/sea_ice_comparison.png Graphic file (type png)
-<use ../plots/sea_ice_comparison.png>
-Package pdftex.def Info: ../plots/sea_ice_comparison.png  used on input line 7.
-(pdftex.def)             Requested size: 364.19667pt x 213.89452pt.
-) (./Textfiles/4.Discussion.tex) (./Textfiles/5.Conclusion.tex
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.7     I
-          hold with those who favor fire.\\ [1 <../plots/sea_ice_comparison.png>]) (./Textfiles/6.Acknowledgements.tex) (.output/main.bbl
-LaTeX Font Info:    Trying to load font information for U+msa on input line 32.
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./Figures/logo_MISU_EN.pdf>]) (./Textfiles/1.Background.tex
+LaTeX Font Info:    Trying to load font information for U+msa on input line 9.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 9.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)) (./Textfiles/Appendix.tex) [2] 
+)) (./Textfiles/2.Methodology.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.13 
+      [1]) (./Textfiles/3.Results.tex
+<../plots/gregory_renoult_comparison_all.png, id=111, 854.9541pt x 352.1958pt>
+File: ../plots/gregory_renoult_comparison_all.png Graphic file (type png)
+<use ../plots/gregory_renoult_comparison_all.png>
+Package pdftex.def Info: ../plots/gregory_renoult_comparison_all.png  used on input line 9.
+(pdftex.def)             Requested size: 382.40338pt x 157.53006pt.
+<../plots/snowball_subfig_maps.png, id=113, 693.792pt x 367.6134pt>
+File: ../plots/snowball_subfig_maps.png Graphic file (type png)
+<use ../plots/snowball_subfig_maps.png>
+Package pdftex.def Info: ../plots/snowball_subfig_maps.png  used on input line 17.
+(pdftex.def)             Requested size: 455.24411pt x 241.21764pt.
+ [2{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <../plots/gregory_renoult_comparison_all.png>]
+<../plots/atmospheric_streamfunctions.png, id=130, 830.6232pt x 332.442pt>
+File: ../plots/atmospheric_streamfunctions.png Graphic file (type png)
+<use ../plots/atmospheric_streamfunctions.png>
+Package pdftex.def Info: ../plots/atmospheric_streamfunctions.png  used on input line 26.
+(pdftex.def)             Requested size: 382.40338pt x 153.05199pt.
+<../plots/meridonal_energy_transport.png, id=131, 571.4148pt x 354.3639pt>
+File: ../plots/meridonal_energy_transport.png Graphic file (type png)
+<use ../plots/meridonal_energy_transport.png>
+Package pdftex.def Info: ../plots/meridonal_energy_transport.png  used on input line 35.
+(pdftex.def)             Requested size: 254.93558pt x 158.09967pt.
+) (./Textfiles/4.Discussion.tex) (./Textfiles/5.Conclusion.tex [3 <../plots/snowball_subfig_maps.png> <../plots/atmospheric_streamfunctions.png> <../plots/meridonal_energy_transport.png>]) (./Textfiles/6.Acknowledgements.tex) (.output/main.bbl [4]) (./Textfiles/Appendix.tex) [5] 
 enddocument/afterlastpage: lastpage setting LastPage.
 (.output/main.aux)
  ***********
@@ -993,21 +1009,21 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: D73D9F8246DE74F95231490C32445529;695.
+(rerunfilecheck)             Checksum: 8B8A4000BE41C93A4D0CA64C4EE0B4B7;1160.
  ) 
 Here is how much of TeX's memory you used:
- 34758 strings out of 474222
- 677815 string characters out of 5748732
- 1930975 words of memory out of 5000000
- 56413 multiletter control sequences out of 15000+600000
- 569931 words of font info for 58 fonts, out of 8000000 for 9000
+ 34824 strings out of 474222
+ 679512 string characters out of 5748732
+ 1936975 words of memory out of 5000000
+ 56459 multiletter control sequences out of 15000+600000
+ 571686 words of font info for 62 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,13n,96p,2535b,1003s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb>
-Output written on .output/main.pdf (3 pages, 999233 bytes).
+ 99i,13n,96p,2535b,1052s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on .output/main.pdf (6 pages, 2501048 bytes).
 PDF statistics:
- 161 PDF objects out of 1000 (max. 8388607)
- 122 compressed objects within 2 object streams
- 17 named destinations out of 1000 (max. 500000)
- 79 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 265 PDF objects out of 1000 (max. 8388607)
+ 195 compressed objects within 2 object streams
+ 32 named destinations out of 1000 (max. 500000)
+ 110 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -64,6 +64,7 @@ last_year = ds_spatial["time"].values[ntime]
 global_temperature = (ds_global["tsurf"].squeeze() - 273.15)
 
 time = ds_global["time"].values / 1e4
+time = np.round(time,0) + (np.round(time,2)-np.round(time,0)) / 0.12 
 
 # Simulation duration
 simulation_years = int((ds_spatial["time"].values[-1]- ds_spatial["time"].values[0]) / 1e4) + 1
@@ -144,7 +145,6 @@ cbar = fig.colorbar(im, ax=ax, orientation="vertical", pad=0.06, shrink=0.75)
 cbar.set_label("Sea ice fraction")
 
 ax.set_title(f"Sea ice cover {int(last_year/1e4)}", fontsize=14)
-ax.text(0.5, -0.1, "MPIOM temperature & seaice, ECHAM seaice & snow, JSBACH snow", transform=ax.transAxes, ha="center", fontsize=9)
 
 savename = "snowball_all_sea_ice.png"
 ax.text(0.5, -0.1, "MPIOM potential temperature", transform=ax.transAxes, ha="center", fontsize=9)

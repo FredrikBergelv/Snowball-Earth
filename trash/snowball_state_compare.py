@@ -71,6 +71,7 @@ for plotdata in plotdatas:
     # Time axes
     spatial_year = float(ds_spatial["time"].values[time_index]) / 1e4
     global_time = ds_global["time"].values / 1e4
+    global_time = np.round(global_time,0) + (np.round(global_time,2)-np.round(global_time,0)) / 0.12 
 
     datasets[plotdata] = {
         "temperature": temperature,
@@ -176,7 +177,11 @@ for i, (plotdata, title) in enumerate(zip(plotdatas, plot_titles)):
 
     ax.plot(time, temperature.values, linewidth=1.6, color=f"C{i}", label=title)
 
+    if time[-1] < 1859:
+        ax.scatter(time[-1], temperature.values[-1], color=f"C{i}", marker="x")  
 
+
+ax.scatter([], [], color="gray", marker="x", label="simulation crashed")     
 ax.set_xlabel("Time [yr]")
 ax.set_ylabel(r"Temperature [$^\circ$C]")
 ax.set_title("Global mean surface temperature", fontsize=13)
@@ -189,7 +194,7 @@ ax.xaxis.set_major_locator(MaxNLocator(integer=True))
 # Overall layout and save
 # --------------------------------------------------
 
-plt.tight_layout()
+
 fig.suptitle("Comparison of Snowball Earth simulations", fontsize=16, y=0.98)
 
 fig.savefig(output_dir + "snowball_state_comparison.png", dpi=300, bbox_inches="tight")

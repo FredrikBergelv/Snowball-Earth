@@ -11,7 +11,42 @@ scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/NAME/o
 scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/NAME/outdata/echam6/NAME_echam6_BOT_annual_spatial_mean.nc data/
 
 
+cdo -O -f nc timmean -mergetime sbe_mpiom_temp-ice_echam-ice-snow_jsbach_snow_echam6_ATM_mm_189[0-9].grb ATM_1890-1899_mean.nc
 
+cdo -O -f nc timmean -mergetime piControl-CR-course_echam6_echam_18??.grb ATM_mean_ctrl.nc
+
+ATM_1890-1899_mean.nc
+
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice-snow_jsbach_snow/outdata/echam6/ATM_1890-1899_mean.nc data/
+
+
+&ocectl
+    dt = 8640
+    nmonts = 12
+    ndays = 0
+    nfixyearlen = -1
+    lnonblock = .true.
+    luse_sp_diag = .true.
+    lundelayed_momentum_advection = .true.
+    ! Base tuning
+    aus = 0.
+    dv0 = 0.2e-2
+    av0 = 0.2e-2
+    cwa = 0.75e-3
+    cstabeps = 0.03
+    dback = 1.05e-5
+    cdvocon = 0.1
+    ! Jerlov type IA
+    jerlov_atten = 0.06
+    jerlov_bluefrac = 0.41
+    lsaoclose = .true.
+    lzo_correct = .false.
+    lakes = .false.
+    caulapuv = 0.005
+    ibolk = 500
+    rleadclose = 0.25, 3.0, 2.0
+    rice_cutoff_factor = 0.70
+/
 
 
 
@@ -48,5 +83,15 @@ scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_oc
 
 scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_annual_global_mean.nc data/
 scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_annual_spatial_mean.nc data/
+
+
+
+
+
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/snowball_work/energy_loss/areacello_mpiom.nc data/energy_loss/
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/snowball_work/energy_loss/removed_thickness_total.txt data/energy_loss/
+
+
+
 
 
