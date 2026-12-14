@@ -1,4 +1,4 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,10 +10,18 @@ Joseph Jean-Baptiste Fourier.
 \newblock {Remarques g\'en\'erales sur les temp\'eratures du globe terrestre et des espaces plan\'etaires}.
 \newblock \emph{Annales de chimie et de physique}, pages 136--167, 1824.
 
-\bibitem[Frost(1920)]{Frost1920}
-Robert Frost.
-\newblock Fire and {{Ice}}.
-\newblock \emph{Harper's Magazine}, page~67, December 1920.
+\bibitem[Gregory et~al.(2004)Gregory, Ingram, Palmer, Jones, Stott, Thorpe, Lowe, Johns, and Williams]{Gregory2004}
+J.~M. Gregory, W.~J. Ingram, M.~A. Palmer, G.~S. Jones, P.~A. Stott, R.~B. Thorpe, J.~A. Lowe, T.~C. Johns, and K.~D. Williams.
+\newblock A new method for diagnosing radiative forcing and climate sensitivity.
+\newblock \emph{Geophysical Research Letters}, 31\penalty0 (3):\penalty0 2003GL018747, February 2004.
+\newblock ISSN 0094-8276, 1944-8007.
+\newblock \doi{10.1029/2003GL018747}.
+
+\bibitem[Hartmann(2016)]{Hartmann2016}
+Dennis~L. Hartmann.
+\newblock \emph{Global Physical Climatology}.
+\newblock Elsevier, Amsterdam ; Boston, second edition edition, 2016.
+\newblock ISBN 978-0-12-328531-7.
 
 \bibitem[Kirschvink(1992)]{Kirschvink1992}
 Joseph Kirschvink.

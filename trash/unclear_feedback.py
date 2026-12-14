@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+"""
+@author: Fredrik Bergelv
+
+Radiative feedback and cloud radiative effect analysis
+for Snowball Earth and abrupt CO2 experiments.
+"""
+
+import os
+import numpy as np
+import xarray as xr
+import matplotlib.pyplot as plt
+
+from scipy.stats import linregress
+from matplotlib.ticker import MultipleLocator
+from mpl_toolkits.axes_grid1.inset_locator import zoomed_inset_axes, mark_inset
+
+
+# ============================================================
+# SETTINGS
+# ============================================================
+
+data_dir = "data/"
+output_dir = "plots/"
+os.makedirs(output_dir, exist_ok=True)
+
+co2_factor = 2
+
+snow_file = data_dir + "sbe_mpiom_temp-ice_echam-ice-snow_jsbach_snow_echam6_BOT_annual_global_mean.nc"
+co2_file = data_dir + f"abrupt{co2_factor}xCO2_echam6_BOT_annual_global_mean.nc"
+ctrl_file = data_dir + "piControl-CR-course_echam6_BOT_20yr_global_mean.nc"
+
+SKIP_SNOW = 2
+SKIP_CO2 = 0
+
+SIGMA = 5.670374419e-8
+S0 = 1361.0
+
+COLOR_TOTAL = "C4"
+COLOR_LW = "C2"
+COLOR_SW = "C3"
+
+co2_label = f"Abrupt {co2_factor}xCO2"
+co2_latex = rf"Abrupt ${co2_factor}\times\text{{CO}}_2$"
+
+# Keep the original regression-line range
+xfit = np.linspace(-90, 5, 100)
+
+
+# ============================================================
+# LOAD DATA
+# ============================================================
+
+ds_snow = xr.open_dataset(snow_file)
+ds_co2 = xr.open_dataset(co2_file)
+ds_ctrl = xr.open_dataset(ctrl_file)
+
+
+# ============================================================
+# CONTROL REFERENCE VALUES
+# ============================================================
+
+Ts_ctrl = float(ds_ctrl["tsurf"].mean().values)
+OLR_ctrl = float((-ds_ctrl["trad0"]).mean().values)
+
+alpha_ctrl = float(ds_ctrl["albedo"].mean().values)
+epsilon_ctrl = OLR_ctrl / (SIGMA * Ts_ctrl**4)
+
+Tctrl_C = Ts_ctrl - 273.15
+
+CRE_LW_ctrl = float((ds_ctrl["trad0"] - ds_ctrl["traf0"]).mean().values)
+CRE_SW_ctrl = float((ds_ctrl["srad0"] - ds_ctrl["sraf0"]).mean().values)
+CRE_total_ctrl = CRE_LW_ctrl + CRE_SW_ctrl
+
+alpha_planetary_ctrl = float((-ds_ctrl["srad0u"] / (ds_ctrl["srad0"] - ds_ctrl["srad0u"])).mean().values)
+
+print("\nCONTROL REFERENCE")
+print("-----------------")
+print(f"Surface temperature: {Ts_ctrl:.3f} K ({Tctrl_C:.3f} °C)")
+print(f"Surface albedo:      {alpha_ctrl:.4f}")
+print(f"Planetary albedo:    {alpha_planetary_ctrl:.4f}")
+print(f"Effective emissivity:{epsilon_ctrl:.4f}")
+
+
+# ============================================================
+# HELPER FUNCTIONS
+# ============================================================
+
+def get_array(ds, variable):
+    return np.asarray(ds[variable].values).squeeze().reshape(-1)
+
+
+def safe_linregress(x, y):
+    valid = np.isfinite(x) & np.isfinite(y)
+    x_valid = x[valid]
+    y_valid = y[valid]
+
+    if len(x_valid) < 2:
+        raise ValueError("Not enough valid data points for regression.")
+
+    return linregress(x_valid, y_valid)
+
+
+# ============================================================
+# RADIATIVE FEEDBACK CALCULATIONS
+# ============================================================
+
+def calculate_feedbacks(ds, skip, experiment_name):
+
+    Ts_all = get_array(ds, "tsurf")
+    trad_all = get_array(ds, "trad0")
+    srad_all = get_array(ds, "srad0")
+    srad0u_all = get_array(ds, "srad0u")
+    alpha_all = get_array(ds, "albedo")
+
+    OLR_all = -trad_all
+
+    # Surface albedo
+    alpha = alpha_all
+
+    # Planetary albedo
+    alpha_planetary = -srad0u_all / (srad_all - srad0u_all)
+
+    # Effective emissivity
+    epsilon = OLR_all / (SIGMA * Ts_all**4)
+
+    # Net downward TOA radiation
+    N = srad_all + trad_all
+
+    # Temperature anomaly relative to piControl
+    dTs = Ts_all - Ts_ctrl
+
+    valid = (np.isfinite(dTs) & np.isfinite(alpha) & np.isfinite(alpha_planetary) & np.isfinite(epsilon) & np.isfinite(N))
+
+    dTs = dTs[valid]
+    alpha = alpha[valid]
+    alpha_planetary = alpha_planetary[valid]
+    epsilon = epsilon[valid]
+    Ts = Ts_all[valid]
+    N = N[valid]
+
+    if skip >= len(dTs) - 1:
+        raise ValueError(f"{experiment_name}: SKIP is too large.")
+
+    # Exclude initial points from regressions only
+    dTs_fit = dTs[skip:]
+    alpha_fit = alpha[skip:]
+    alpha_planetary_fit = alpha_planetary[skip:]
+    epsilon_fit = epsilon[skip:]
+    Ts_fit = Ts[skip:]
+    N_fit = N[skip:]
+
+    # Linear regressions
+    fit_alpha = safe_linregress(dTs_fit, alpha_fit)
+    fit_planetary = safe_linregress(dTs_fit, alpha_planetary_fit)
+    fit_epsilon = safe_linregress(dTs_fit, epsilon_fit)
+    fit_N = safe_linregress(dTs_fit, N_fit)
+
+    mean_Ts = np.mean(Ts_fit)
+    mean_epsilon = np.mean(epsilon_fit)
+
+    # Approximate feedback components
+    lambda_alpha = -(S0 / 4.0) * fit_planetary.slope
+    lambda_epsilon = -SIGMA * mean_Ts**4 * fit_epsilon.slope
+    lambda_planck = -4.0 * mean_epsilon * SIGMA * mean_Ts**3
+
+    # Direct total radiative response
+    lambda_total = fit_N.slope
+
+    return {
+        "name": experiment_name,
+        "dTs": dTs,
+        "alpha": alpha,
+        "alpha_planetary": alpha_planetary,
+        "epsilon": epsilon,
+        "N": N,
+        "dTs_fit": dTs_fit,
+        "alpha_fit": alpha_fit,
+        "alpha_planetary_fit": alpha_planetary_fit,
+        "epsilon_fit": epsilon_fit,
+        "N_fit": N_fit,
+        "fit_alpha": fit_alpha,
+        "fit_planetary": fit_planetary,
+        "fit_epsilon": fit_epsilon,
+        "fit_N": fit_N,
+        "lambda_alpha": lambda_alpha,
+        "lambda_epsilon": lambda_epsilon,
+        "lambda_planck": lambda_planck,
+        "lambda_total": lambda_total,
+        "mean_Ts": mean_Ts,
+        "mean_epsilon": mean_epsilon,
+        "skip": skip,
+    }
+
+
+snow = calculate_feedbacks(ds_snow, SKIP_SNOW, "Snowball")
+co2 = calculate_feedbacks(ds_co2, SKIP_CO2, co2_label)
+
+
+# ============================================================
+# PRINT FEEDBACK RESULTS
+# ============================================================
+
+print("\nRADIATIVE FEEDBACK PARAMETERS")
+print("-----------------------------")
+
+for result in [snow, co2]:
+    print(f"\n{result['name']}")
+    print(f"Planetary albedo feedback: {result['lambda_alpha']:.4f} W m-2 K-1")
+    print(f"Emissivity feedback:       {result['lambda_epsilon']:.4f} W m-2 K-1")
+    print(f"Planck feedback:           {result['lambda_planck']:.4f} W m-2 K-1")
+    print(f"Total feedback dN/dT:      {result['lambda_total']:.4f} W m-2 K-1")
+
+
+# ============================================================
+# INSET HELPERS
+# ============================================================
+
+def format_inset(axins, parent, hline=None):
+    # Use exactly the same grid spacing as the parent (outer) axes
+    xticks = parent.get_xticks()
+    yticks = parent.get_yticks()
+    xstep = abs(xticks[1] - xticks[0])
+    ystep = abs(yticks[1] - yticks[0])
+
+    axins.xaxis.set_major_locator(MultipleLocator(xstep))
+    axins.yaxis.set_major_locator(MultipleLocator(ystep))
+
+    # Hide tick marks and tick labels, but keep tick positions so the grid is drawn
+    axins.tick_params(axis="both", which="both", length=0, labelbottom=False, labelleft=False)
+
+    # Same reference lines and grid style as the main panels
+    if hline is not None:
+        axins.axhline(hline, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+    axins.axvline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+    axins.grid(True, alpha=0.3, linestyle="--")
+
+
+def add_feedback_inset(ax, variable, fit_key):
+
+    # Smaller zoom factor gives a physically larger inset box
+    axins = zoomed_inset_axes(ax, 8, loc="lower center")
+
+    for result, label, color, marker in experiments:
+
+        axins.scatter(result["dTs"], result[variable], color=color, marker=marker, zorder=3)
+
+        fit = result[fit_key]
+
+        axins.plot(xfit, fit.intercept + fit.slope * xfit, "--", color=color, zorder=3)
+
+    # Determine zoom limits from CO2 data
+    x = co2["dTs"]
+    y = co2[variable]
+
+    # Extra padding so the data do not touch the inset edges
+    xpad = max((np.max(x) - np.min(x)) * 0.25, 0.75)
+    ypad = max((np.max(y) - np.min(y)) * 0.30, 0.008)
+
+    axins.set_xlim(np.min(x) - xpad, np.max(x) + xpad)
+    axins.set_ylim(np.min(y) - ypad, np.max(y) + ypad)
+
+    format_inset(axins, ax, hline=1)
+
+    mark_inset(ax, axins, loc1=2, loc2=4, fc="none", ec="0.5", linewidth=0.8)
+
+
+# ============================================================
+# FIGURE 1: SURFACE ALBEDO AND EFFECTIVE EMISSIVITY
+# ============================================================
+
+experiments = [
+    (snow, "Snowball", "C0", "o"),
+    (co2, co2_label, "C1", "s"),
+]
+
+fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+
+
+# ------------------------------------------------------------
+# Surface albedo
+# ------------------------------------------------------------
+
+ax = axes[0]
+
+for result, label, color, marker in experiments:
+
+    ax.scatter(result["dTs"], result["alpha"], color=color, marker=marker, label=label)
+
+    fit = result["fit_alpha"]
+
+    ax.plot(xfit, fit.intercept + fit.slope * xfit, "--", color=color, label=f"{label} linear fit")
+
+ax.axhline(1, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+ax.axvline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+
+ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
+ax.set_ylabel("Surface albedo", fontsize=12)
+ax.set_title("Surface albedo", fontsize=14)
+ax.set_xlim(-90, 5)
+ax.set_ylim(0, 1.1)
+ax.grid(True, alpha=0.3, linestyle="--")
+ax.legend(fontsize=10, loc="upper right")
+
+add_feedback_inset(ax, "alpha", "fit_alpha")
+
+
+# ------------------------------------------------------------
+# Effective emissivity
+# ------------------------------------------------------------
+
+ax = axes[1]
+
+for result, label, color, marker in experiments:
+
+    ax.scatter(result["dTs"], result["epsilon"], color=color, marker=marker, label=label)
+
+    fit = result["fit_epsilon"]
+
+    ax.plot(xfit, fit.intercept + fit.slope * xfit, "--", color=color, label=f"{label} linear fit")
+
+ax.axhline(1, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+ax.axvline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+
+ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
+ax.set_ylabel("Effective emissivity", fontsize=12)
+ax.set_title("Effective emissivity", fontsize=14)
+ax.set_xlim(-90, 5)
+ax.set_ylim(0, 1.1)
+ax.grid(True, alpha=0.3, linestyle="--")
+ax.legend(fontsize=10, loc="center left")
+
+add_feedback_inset(ax, "epsilon", "fit_epsilon")
+
+fig.tight_layout()
+fig.savefig(output_dir + "radiative_feedback_comparison.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+
+# ============================================================
+# CLOUD RADIATIVE EFFECT CALCULATIONS
+# ============================================================
+
+def calculate_cre(ds, skip, experiment_name):
+
+    Ts_all = get_array(ds, "tsurf")
+
+    CRE_LW_all = get_array(ds, "trad0") - get_array(ds, "traf0")
+    CRE_SW_all = get_array(ds, "srad0") - get_array(ds, "sraf0")
+
+    CRE_total_all = CRE_LW_all + CRE_SW_all
+
+    dTs_all = Ts_all - Ts_ctrl
+
+    # Subtract piControl reference values
+    CRE_LW_all = CRE_LW_all - CRE_LW_ctrl
+    CRE_SW_all = CRE_SW_all - CRE_SW_ctrl
+    CRE_total_all = CRE_total_all - CRE_total_ctrl
+
+    valid = (np.isfinite(dTs_all) & np.isfinite(CRE_LW_all) & np.isfinite(CRE_SW_all) & np.isfinite(CRE_total_all))
+
+    dTs = dTs_all[valid]
+    CRE_LW = CRE_LW_all[valid]
+    CRE_SW = CRE_SW_all[valid]
+    CRE_total = CRE_total_all[valid]
+
+    if skip >= len(dTs) - 1:
+        raise ValueError(f"{experiment_name}: CRE SKIP is too large.")
+
+    dTs_fit = dTs[skip:]
+
+    CRE_LW_fit = CRE_LW[skip:]
+    CRE_SW_fit = CRE_SW[skip:]
+    CRE_total_fit = CRE_total[skip:]
+
+    fits = {
+        "CRE_LW": safe_linregress(dTs_fit, CRE_LW_fit),
+        "CRE_SW": safe_linregress(dTs_fit, CRE_SW_fit),
+        "CRE_total": safe_linregress(dTs_fit, CRE_total_fit),
+    }
+
+    return {
+        "name": experiment_name,
+        "dTs": dTs,
+        "dTs_fit": dTs_fit,
+        "CRE_LW": CRE_LW,
+        "CRE_SW": CRE_SW,
+        "CRE_total": CRE_total,
+        "fits": fits,
+        "skip": skip,
+    }
+
+
+snow_cre = calculate_cre(ds_snow, SKIP_SNOW, "Snowball")
+co2_cre = calculate_cre(ds_co2, SKIP_CO2, co2_label)
+
+
+# ============================================================
+# PRINT CLOUD FEEDBACK RESULTS
+# ============================================================
+
+print("\nCLOUD FEEDBACK PARAMETERS")
+print("-------------------------")
+
+for result in [snow_cre, co2_cre]:
+
+    print(f"\n{result['name']}")
+
+    for variable in ["CRE_LW", "CRE_SW", "CRE_total"]:
+
+        fit = result["fits"][variable]
+
+        print(f"{variable:12s}: {fit.slope:.4f} +/- {fit.stderr:.4f} W m-2 K-1")
+
+
+# ============================================================
+# FIGURE 2: CLOUD RADIATIVE EFFECT
+# ============================================================
+
+cre_variables = [
+    ("CRE_total", COLOR_TOTAL, "Total CRE"),
+    ("CRE_LW", COLOR_LW, "LW CRE"),
+    ("CRE_SW", COLOR_SW, "SW CRE"),
+]
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+
+# ------------------------------------------------------------
+# Snowball panel
+# ------------------------------------------------------------
+
+ax = axes[0]
+
+for variable, color, label in cre_variables:
+
+    x = snow_cre["dTs"]
+    y = snow_cre[variable]
+    fit = snow_cre["fits"][variable]
+
+    ax.scatter(x, y, color=color, label=label)
+
+    ax.plot(xfit, fit.intercept + fit.slope * xfit, "--", color=color, label=f"{label} linear fit")
+
+ax.axhline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+ax.axvline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+
+ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
+ax.set_ylabel(r"CRE change [W m$^{-2}$]", fontsize=12)
+ax.set_title("Snowball", fontsize=14)
+ax.set_xlim(-90, 5)
+ax.grid(True, alpha=0.3, linestyle="--")
+ax.legend(fontsize=10, loc="center right")
+
+
+# ------------------------------------------------------------
+# Abrupt CO2 panel
+# ------------------------------------------------------------
+
+ax = axes[1]
+
+for variable, color, label in cre_variables:
+
+    x = co2_cre["dTs"]
+    y = co2_cre[variable]
+    fit = co2_cre["fits"][variable]
+
+    ax.scatter(x, y, color=color, label=label)
+
+    ax.plot(xfit, fit.intercept + fit.slope * xfit, "--", color=color, label=f"{label} linear fit")
+
+ax.axhline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+ax.axvline(0, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
+
+ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
+ax.set_ylabel(r"CRE change [W m$^{-2}$]", fontsize=12)
+ax.set_title(co2_label, fontsize=14)
+ax.set_xlim(-90, 5)
+ax.grid(True, alpha=0.3, linestyle="--")
+ax.legend(fontsize=10)
+
+
+# ------------------------------------------------------------
+# CO2 CRE zoom inset
+# ------------------------------------------------------------
+
+axins = zoomed_inset_axes(axes[1], 10.5, loc="center")
+
+for variable, color, label in cre_variables:
+
+    x = co2_cre["dTs"]
+    y = co2_cre[variable]
+    fit = co2_cre["fits"][variable]
+
+    axins.scatter(x, y, color=color, zorder=3)
+
+    axins.plot(xfit, fit.intercept + fit.slope * xfit, "--", color=color, zorder=3)
+
+# Automatically determine zoom limits from CO2 CRE data
+x = co2_cre["dTs"]
+
+y_all = np.concatenate([co2_cre[variable] for variable, _, _ in cre_variables])
+
+# Slightly larger padding around the data
+xpad = max((np.max(x) - np.min(x)) * 0.25, 0.75)
+ypad = max((np.max(y_all) - np.min(y_all)) * 0.30, 0.75)
+
+axins.set_xlim(np.min(x) - xpad, np.max(x) + xpad)
+axins.set_ylim(np.min(y_all) - ypad, np.max(y_all) + ypad)
+
+format_inset(axins, axes[1], hline=0)
+
+mark_inset(axes[1], axins, loc1=2, loc2=4, fc="none", ec="0.5", linewidth=0.8)
+
+fig.tight_layout()
+fig.savefig(output_dir + "gregory_CRE_comparison.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+
+# ============================================================
+# LATEX TABLE
+# ============================================================
+
+print("\n\nLATEX TABLE")
+print("-----------")
+
+print(r"\begin{table}[H]")
+print(r"\centering")
+print(r"\caption{Radiative and cloud feedback parameters for the Snowball Earth and abrupt CO$_2$ experiments.}")
+print(r"\label{tab:radiative_feedbacks}")
+print(r"\begin{tabular}{lcc}")
+print(r"\hline")
+print(rf"\textbf{{Feedback parameter}} & \textbf{{Snowball}} & \textbf{{{co2_latex}}} \\")
+print(r"\hline")
+
+print(f"Planetary albedo feedback & {snow['lambda_alpha']:.3f} & {co2['lambda_alpha']:.3f} \\\\")
+print(f"Emissivity feedback & {snow['lambda_epsilon']:.3f} & {co2['lambda_epsilon']:.3f} \\\\")
+print(f"Planck feedback & {snow['lambda_planck']:.3f} & {co2['lambda_planck']:.3f} \\\\")
+print(f"Total feedback ($dN/dT_s$) & {snow['lambda_total']:.3f} & {co2['lambda_total']:.3f} \\\\")
+
+print(r"\hline")
+
+print(f"Longwave cloud feedback & {snow_cre['fits']['CRE_LW'].slope:.3f} & {co2_cre['fits']['CRE_LW'].slope:.3f} \\\\")
+print(f"Shortwave cloud feedback & {snow_cre['fits']['CRE_SW'].slope:.3f} & {co2_cre['fits']['CRE_SW'].slope:.3f} \\\\")
+print(f"Total cloud feedback & {snow_cre['fits']['CRE_total'].slope:.3f} & {co2_cre['fits']['CRE_total'].slope:.3f} \\\\")
+
+print(r"\hline")
+print(r"\end{tabular}")
+print(r"\begin{flushleft}")
+print(r"\footnotesize All feedback parameters are given in W m$^{-2}$ K$^{-1}$.")
+print(r"\end{flushleft}")
+print(r"\end{table}")
+
+
+# ============================================================
+# CLOSE DATASETS
+# ============================================================
+
+ds_snow.close()
+ds_co2.close()
+ds_ctrl.close()

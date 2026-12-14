@@ -33,7 +33,7 @@ dpi = 300
 labels = ["(a)", "(b)", "(c)", "(d)"]
 
 # Font settings
-label_fontsize = 12
+label_fontsize = 9
 label_fontweight = "bold"
 
 # Position of labels within each image

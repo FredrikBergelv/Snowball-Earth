@@ -33,3 +33,50 @@
     \end{subfigure}
     \caption{The evolution of the temperature towards a final state for the model runs, together with a \citet{Gregory2004} plot for the stable run. }
 \end{figure} 
+
+
+\textbf{Monthly atmospheric data were used to calculate meridional energy transport, including the covariance between meridional wind and energy. Sensible, latent and geopotential energy contributions were calculated separately and vertically integrated using the trapezoidal rule, up to 1000 hPa. The meridional mass streamfunction was calculated by vertically integrating the zonal- and time-mean meridional wind. Both diagnostics were then averaged over the analysis period.}
+
+\section*{BAD PLOTS BELOW}
+
+\begin{figure}[H]
+    \hspace*{0.08\textwidth}
+    \includegraphics[width=0.86\textwidth]{../plots/atmospheric_streamfunctions.png}
+    \caption{...}
+    \label{fig:streamfunctions}
+\end{figure}
+
+
+Note that the covariance reprasented by eddies are realtily supressed in the midlattitudes due to the monthly means used for this calculation. However, \autoref{fig:transport} still shows
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.86\textwidth]{../plots/atmospheric_energy_transport_components.png}
+    \caption{...}
+    \label{fig:transport}
+\end{figure}
+
+
+
+
+\subsection{Background}
+
+Earths large scale circulation is a process driven by the temperature difference between the equator and the poles together with the strong equatorial uplift \citep{Hartmann2016}. Strong solar radiation at the equator creates high temperatures and uplift at the intertropical convergence zone (ITCZ), which the Hadley circulation in the tropics. Continuously the strong eddies at the midlattitudes drive the Ferrel cell and the radiative cooling at the poles drive the Polar cell. All of these atmospheric cells together cause a poleward transport of temperature and energy, which is a key process in the climate system \citep{Hartmann2016}. A good visualization of the large scale circulation is the meridional mass streamfunction,
+\begin{equation}
+    \Psi(\phi,p)=\frac{2\pi a\cos\phi}{g}\int_0^p \overline{v}(\phi,p')\,\mathrm{d}p'
+\end{equation}
+where $a$ is Earth's radius, $\phi$ the latitude, $g$ is gravitational acceleration at the surface, $p$ is pressure, and $v$ is meridional wind. The streamfunction is a measure of the meridional mass transport, and through geostrophic balance also shows the locations of the jet streams. 
+
+This streamfunction also shows the transport of energy poleward. The energy can be quantified by the sensible, latent and geopotential energy per unit mass, as
+\begin{equation}
+H=c_pT+L_vq+gz
+\end{equation}
+where $T$ is temperature, $q$ is specific humidity, and $z$ is the geopotential height. The poleward transport of energy is then calculated as the covariance between the vertically integrated meridional wind and the total energy per unit mass as
+\begin{equation}
+F(\phi)=\frac{2\pi a\cos\phi}{g}
+\int_{0}^{p_s}
+\overline{vH}\,\mathrm{d}p.
+\end{equation}
+where $p_s$ is the surface pressure. This total energy flux, together with the flux of each component, helps to explain the different climatological zones on Earth, and how the Earth actually redistributes energy. Note that a similar energy flux can be calculated for the ocean. 
+

@@ -3,22 +3,40 @@ The term Snowball Earth was coined by \citet{Kirschvink1992}
 
 According to \citet{Renoult2026} the snowball Earth occurs using a MPI-ESM 1.2.01p7 model when the global mean temperature is negative, with ocean sea ice advancing into the subtropical region.   
 
-\textbf{research question or hypothesis}
-
-\subsection{Background}
-\begin{equation}
-    \Psi(\phi,p)=\frac{2\pi a\cos\phi}{g}\int_0^p \overline{v}(\phi,p')\,dp'
-\end{equation}
-Here, $a=6.371\times10^6$ m is Earth's radius, $g=9.80665$ m s$^{-2}$ is gravitational acceleration, $\phi$ is latitude, $p$ is pressure, and $\overline{v}$ is the zonal-mean meridional wind.
-
-\begin{equation}
-    h = c_p T + L_v q + \Phi + \frac{1}{2}(u^2 + v^2)
-\end{equation}
-Here, $c_p=1004$ J kg$^{-1}$ K$^{-1}$ is the specific heat capacity of air at constant pressure, $L_v=2.5\times10^6$ J kg$^{-1}$ is the latent heat of vaporisation, $T$ is temperature, $q$ is specific humidity, $\Phi$ is geopotential, and $u$ and $v$ are the zonal and meridional wind components, respectively.
-
-\begin{equation}
-    F(\phi) = \frac{2\pi a \cos\phi}{g} \int_{0}^{p_s} \overline{v(h-h_{\mathrm{ref}})} \, dp
-\end{equation}
-Here, $a$ is Earth's radius, $g$ is gravitational acceleration, $\phi$ is latitude, $p_s$ is surface pressure, $v$ is meridional wind, $h$ is atmospheric energy per unit mass, and $h_{\mathrm{ref}}=c_p(273.15\,\mathrm{K})$ is the reference enthalpy.
-
 \citet{Fourier1824}
+
+\textbf{Research question: Can a stable snowball Earth state be achieved under the right initial conditions, and what are the positive feedback mechanisms reinforce this state? (+explanation + defined test)}
+
+\section{Background}
+A simple model of the Earth's energy balance can be expressed as
+\begin{equation}
+    N = \frac{S_0}{4}(1-\alpha) - \epsilon\sigma T_s^4,
+\end{equation}
+where $N$ is the net radiation imbalance at the top of the atmosphere, $S_0$ is the solar constant, $\alpha$ is the planetary albedo, $\epsilon$ is the effective emissivity of the Earth, $\sigma$ is the Stefan-Boltzmann constant, and $T_s$ is Earths surface temperature \citep{Hartmann2016}. One can evaluate the stability of the climate system by calculating change in the net radiation imbalance with respect to surface temperature as 
+\begin{equation}
+    \lambda =\frac{\mathrm{d}N}{\mathrm{d}T_s}= -\frac{S_0}{4}\frac{\mathrm{d}\alpha}{\mathrm{d}T_s} -\sigma T_s^4\frac{\mathrm{d}\epsilon}{\mathrm{d}T_s} -4\epsilon\sigma T_s^3.\
+    \label{eq:lambda}
+\end{equation}
+Above the first term represents the feedback in the planetary albedo, the second term represents the feedback in the effective emissivity of Earth, and the third term represents the Planck feedback. A negative $\lambda$ indicates a restoring negative feedback, while a positive $\lambda$ indicates a destabilizing positive feedback. 
+
+\autoref{eq:lambda} can therefore be used to obtain a first order estimate of the stability of the climate system, and to identify the different feedback parameters. This can be done by using a Gregory plot \citep{Gregory2004}, where the net radiation imbalance, or the relevant quantity in \autoref{eq:lambda}, is plotted against the surface temperature to obtain the feedback parameter $\lambda$. 
+
+Clouds constitute another important feedback that influences Earth's energy balance by affecting both the incoming shortwave radiation and outgoing longwave radiation. The contribution from clouds is quantified by the cloud radiative effect (CRE) 
+\begin{equation}
+    N =  \mathrm{CRE} + N_{\text{clear sky}}.
+    \label{eq:CRE}
+\end{equation}
+The CRE can in turn be separated into longwave and shortwave components as
+\begin{equation}
+    \mathrm{CRE}_{\mathrm{LW}} = \mathrm{TRAD}_0 - \mathrm{TRAF}_0,
+    \label{eq:CRE_lw}
+\end{equation}
+and
+\begin{equation}
+    \mathrm{CRE}_{\mathrm{SW}} = \mathrm{SRA}_0 - \mathrm{SRAF}_0,
+    \label{eq:CRE_sw}
+\end{equation}
+where $\mathrm{TRAD}_0$ and $\mathrm{SRA}_0$ are the top of the atmosphere longwave and shortwave radiation respectively, and $\mathrm{TRAF}_0$ and $\mathrm{SRAF}_0$ are the corresponding clear sky top of the atmosphere radiation. The $\mathrm{CRE}_{\mathrm{LW}}$ can be interpreted as the greenhouse effect from clouds, while $\mathrm{CRE}_{\mathrm{SW}}$ can be interpreted as the albedo effect from clouds.
+
+
+

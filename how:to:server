@@ -17,7 +17,9 @@ cdo -O -f nc timmean -mergetime piControl-CR-course_echam6_echam_18??.grb ATM_me
 
 ATM_1890-1899_mean.nc
 
-scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice-snow_jsbach_snow/outdata/echam6/ATM_1890-1899_mean.nc data/
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice-snow_jsbach_snow/outdata/mpiom/sbe_mpiom_temp-ice_echam-ice-snow_jsbach_snow_mpiom_ocean.nc data/MPIOM/
+
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/piControl-CR-course/outdata/mpiom/piControl-CR-course_mpiom_ocean.nc data/MPIOM/
 
 
 &ocectl
@@ -63,8 +65,11 @@ cdo -f nc -t echam6 yearmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/sbe_m
 
 
 
-cdo -f nc -t echam6 yearmean -fldmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_mm_18??.grb ~/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_annual_global_mean.nc
-cdo -f nc -t echam6 yearmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_mm_18??.grb ~/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_annual_spatial_mean.nc
+cdo -f nc -t echam6 yearmean -fldmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/abrupt16xCO2/outdata/echam6/abrupt16xCO2_echam6_BOT_mm_18??.grb ~/mpiesm-1.2.01p1-misu/experiments/abrupt16xCO2/outdata/echam6/abrupt16xCO2_echam6_BOT_annual_global_mean.nc
+cdo -f nc -t echam6 yearmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/abrupt16xCO2/outdata/echam6/abrupt16xCO2_echam6_BOT_mm_18??.grb ~/mpiesm-1.2.01p1-misu/experiments/abrupt16xCO2/outdata/echam6/abrupt16xCO2_echam6_BOT_annual_spatial_mean.nc
+
+cdo -f nc -t echam6 yearmean -fldmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice/outdata/echam6/sbe_mpiom_temp-ice_echam-ice_echam6_BOT_mm_18??.grb ~/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice/outdata/echam6/sbe_mpiom_temp-ice_echam-ice_echam6_BOT_annual_global_mean.nc
+cdo -f nc -t echam6 yearmean -mergetime ~/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice/outdata/echam6/sbe_mpiom_temp-ice_echam-ice??.grb ~/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice/outdata/echam6/sbe_mpiom_temp-ice_echam-ice_echam6_BOT_annual_spatial_mean.nc
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -80,7 +85,6 @@ scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_oc
 scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_temp_and_ice/outdata/echam6/sbe_ocean_temp_and_ice_echam6_BOT_annual_spatial_mean.nc data/
 
 
-
 scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_annual_global_mean.nc data/
 scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_ocean_small_temp/outdata/echam6/sbe_ocean_small_temp_echam6_BOT_annual_spatial_mean.nc data/
 
@@ -88,9 +92,11 @@ scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_oc
 
 
 
-scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/snowball_work/energy_loss/areacello_mpiom.nc data/energy_loss/
-scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/snowball_work/energy_loss/removed_thickness_total.txt data/energy_loss/
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/abrupt16xCO2/outdata/echam6/abrupt16xCO2_echam6_BOT_annual_global_mean.nc data/
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/abrupt16xCO2/outdata/echam6/abrupt16xCO2_echam6_BOT_annual_spatial_mean.nc data/
 
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice/outdata/echam6/sbe_mpiom_temp-ice_echam-ice_echam6_BOT_annual_global_mean.nc data/
+scp fredrik@193.10.159.193:/home/fredrik/mpiesm-1.2.01p1-misu/experiments/sbe_mpiom_temp-ice_echam-ice/outdata/echam6/sbe_mpiom_temp-ice_echam-ice_echam6_BOT_annual_spatial_mean.nc data/
 
 
 

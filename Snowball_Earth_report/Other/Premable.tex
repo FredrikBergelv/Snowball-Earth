@@ -15,13 +15,16 @@
 \usepackage{graphicx}
 \usepackage{subcaption}
 \usepackage[separate-uncertainty=true]{siunitx} 
+
 \sisetup{
   range-phrase=--,
   detect-all,
   output-decimal-marker={.},
   range-units=single,
   per-mode=reciprocal, 
+  uncertainty-mode = separate, separate-uncertainty-units = single
 }
+
 \usepackage{url}
 \usepackage{verbatim}
 \usepackage[toc,acronym]{glossaries}

@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plainnat.bst
 Database file #1: Textfiles/Snowball-Earth.bib
-You've used 9 entries,
+You've used 10 entries,
             2773 wiz_defined-function locations,
-            672 strings with 8241 characters,
-and the built_in function-call counts, 7508 in all, are:
-= -- 600
-> -- 784
-< -- 8
-+ -- 264
-- -- 255
-* -- 732
-:= -- 1236
-add.period$ -- 37
-call.type$ -- 9
-change.case$ -- 112
-chr.to.int$ -- 9
-cite$ -- 18
-duplicate$ -- 196
-empty$ -- 359
-format.name$ -- 268
-if$ -- 1484
+            683 strings with 8617 characters,
+and the built_in function-call counts, 8327 in all, are:
+= -- 666
+> -- 868
+< -- 7
++ -- 292
+- -- 282
+* -- 824
+:= -- 1376
+add.period$ -- 43
+call.type$ -- 10
+change.case$ -- 124
+chr.to.int$ -- 10
+cite$ -- 20
+duplicate$ -- 212
+empty$ -- 402
+format.name$ -- 296
+if$ -- 1641
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 8
-newline$ -- 62
-num.names$ -- 36
-pop$ -- 217
+missing$ -- 10
+newline$ -- 70
+num.names$ -- 40
+pop$ -- 236
 preamble$ -- 1
-purify$ -- 103
+purify$ -- 114
 quote$ -- 0
-skip$ -- 208
+skip$ -- 223
 stack$ -- 0
-substring$ -- 188
-swap$ -- 29
-text.length$ -- 2
+substring$ -- 222
+swap$ -- 25
+text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 99
+type$ -- 105
 warning$ -- 0
-while$ -- 41
+while$ -- 44
 width$ -- 0
-write$ -- 141
+write$ -- 161
