@@ -301,7 +301,7 @@ experiments = [
     (co2, co2_label, "C1", "s"),
 ]
 
-fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
 
 # ------------------------------------------------------------
@@ -326,8 +326,8 @@ ax.set_ylabel("Surface albedo", fontsize=12)
 ax.set_title("Surface albedo", fontsize=14)
 ax.set_xlim(-90, 5)
 ax.set_ylim(0, 1.1)
-ax.legend(fontsize=10, loc="upper left")
-
+legend = ax.legend(fontsize=10, loc="upper left")
+legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
 
 add_feedback_inset(ax, "alpha", "fit_alpha")
@@ -355,8 +355,8 @@ ax.set_ylabel("Effective emissivity", fontsize=12)
 ax.set_title("Effective emissivity", fontsize=14)
 ax.set_xlim(-90, 5)
 ax.set_ylim(0, 1.1)
-ax.legend(fontsize=10, loc="center left")
-
+legend = ax.legend(fontsize=10, loc="center left")
+legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
 
 add_feedback_inset(ax, "epsilon", "fit_epsilon")
@@ -474,11 +474,11 @@ for variable, color, label in cre_variables:
 ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
 ax.set_ylabel(r"CRE change [W m$^{-2}$]", fontsize=12)
 
-ax.set_title("Snowball", fontsize=14)
+ax.set_title("CRE Snowball", fontsize=14)
 ax.set_xlim(-90, 5)
 ax.set_ylim(-35, 55)
-ax.legend(fontsize=10, loc="center left")
-
+legend = ax.legend(fontsize=10, loc="center", bbox_to_anchor=(0.7, 0.56))
+legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
 
 
@@ -501,11 +501,11 @@ for variable, color, label in cre_variables:
 ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
 ax.set_ylabel(r"CRE change [W m$^{-2}$]", fontsize=12)
 
-ax.set_title(co2_label, fontsize=14)
+ax.set_title("CRE " + co2_label, fontsize=14)
 ax.set_xlim(-90, 5)
 ax.set_ylim(-35, 55)
-ax.legend(fontsize=10, loc="upper left")
-
+legend = ax.legend(fontsize=10, loc="upper left")
+legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
 
 

@@ -226,13 +226,8 @@ for handle, label in zip(handles, labels):
 
 
 
-ax.legend(
-    handles=legend_elements,
-    fontsize=10,
-    loc="center left",
-    bbox_to_anchor=(1.07, 0.5),
-    frameon=True
-)
+legend = ax.legend(handles=legend_elements, fontsize=10, loc="center left", bbox_to_anchor=(1.07, 0.5), frameon=True)
+legend.get_frame().set_facecolor('whitesmoke')
 
 plt.tight_layout()
 # --------------------------------------------------
