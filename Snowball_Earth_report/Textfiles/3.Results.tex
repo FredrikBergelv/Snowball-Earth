@@ -1,28 +1,27 @@
-\section{Results}
-\textbf{EXPLAIN WHAT YOU FOUND AND HAVE THE DISCUSSION AS THE RESULTS ARE DISPLAYED}
-
-The time and global mean energy input caused by the artificial removal of ice was calculated to \SI{1.94}{\watt\per\meter\squared} for the entire simulation. 
-
-Have you in some way verified that your method and implementation works? 
-
+\section{Results and Analysis}
+The different simulations explained in \autoref{sec:runs} are shown in \autoref{fig:runs}. Only the simulation with Snowball initial state in MPIOM, ECHAM and JSBACH resulted in a simulation that did not crash. The other simulations crashed due to segmentation fault during convection calculations. However since all simulations used the \texttt{calc\_icecutoff} parameter, the non-crashing simulation contains an artificial energy source as the ice is artifically melted. The time and global mean energy input caused by this artificial removal of ice was calculated to \SI{1.94}{\watt\per\meter\squared} for the entire simulation. This implies that the systems cannot not reach a zero net imbalance, but will converge to \SI{-1.94}{\watt\per\meter\squared}. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.49\textwidth]{../plots/gregory_CRE_comparison_CLEAR.png}
-    \caption{The change in the longwave and shortwave cloud radiative effect (CRE) with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiments. The feedback parameters are calculated as the slope of the linear regression lines.} 
-    \label{fig:CRE}
+    \includegraphics[width=0.49\textwidth]{../plots/compare_runs_CLEAR.png}
+    \caption{A time series of the Snowball Earth runs with different initial conditions. The runs which crashed are marked in the figure.} 
+    \label{fig:runs}
 \end{figure}
+
+In order to verify that the simulation resulted in a stable system a Gregory plot performed, as seen in \autoref{fig:greory}. There one can observe a  negative slope of the Snowball Earth simulation, showcasing a stable simulation. Comparing the Snowball Earth simulation with the transitional Snowball states from \citet{Renoult2023} shows a continuation of the graph. This shows that if the Earth were to cool substantially due to lower CO$_2$ concentrations, but then had the CO$_2$ levels return to normal, the Earth would still tip into a stable Snowball state. This is an interesting observation, showcasing a very possible Earth bifurcation point. 
 
 \begin{figure}[H]
     \hspace*{0.15\textwidth}
     \includegraphics[width=0.86\textwidth]{../plots/gregory_renoult_CLEAR.png}
-    \caption{A gregory plot of the Snowball Earth simulation, together with a abrupt $2\times\text{CO}_2$ simulation and abrupt lower CO$_2$ simulations from \citet{Renoult2023}. }
+    \caption{A Gregory plot of the Snowball Earth simulation, with initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. This is shown together with abrupt $2\times\text{CO}_2$ and abrupt lower-CO$_2$ simulations from \citet{Renoult2023}.}
     \label{fig:greory}
 \end{figure}
 
+This stabaly convering Snowball state can be observed in \autoref{fig:maps}. 
+
 \begin{figure}[H]
     \includegraphics[width=0.98\textwidth]{../plots/snowball_subfig_maps.png}
-    \caption{Maps showing the Snowball Earth state after 5o years. Sea ice, surface temperature, snow depth, and cloud path show a icy, cold, snowy but dry Earth.} 
+    \caption{Maps showing the Snowball Earth simulation, with initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. The maps display the last simulation year. Sea ice, surface temperature, snow depth, and cloud path show a icy, cold, snowy but dry Earth.} 
     \label{fig:maps}
 \end{figure} 
 
@@ -31,14 +30,14 @@ Have you in some way verified that your method and implementation works?
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{../plots/radiative_feedback_comparison_CLEAR.png}
-    \caption{The change of the surface albedo and planetary emissivity with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiments. The feedback parameters are calculated as the slope of the linear regression lines.}
+    \caption{The change of the surface albedo and planetary emissivity with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiment. The Snowball Earth simulation, used initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. The feedback parameters are calculated as the slope of the linear regression lines.}
     \label{fig:feedback}
 \end{figure} 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{../plots/gregory_CRE_comparison_CLEAR.png}
-    \caption{The change in the longwave and shortwave cloud radiative effect (CRE) with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiments. The feedback parameters are calculated as the slope of the linear regression lines.} 
+    \caption{The change in the longwave and shortwave cloud radiative effect (CRE) with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiment. The Snowball Earth simulation, used initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. The feedback parameters are calculated as the slope of the linear regression lines.} 
     \label{fig:CRE}
 \end{figure}
 

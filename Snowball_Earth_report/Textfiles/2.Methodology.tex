@@ -4,7 +4,7 @@
 The Snowball Earth simulations were performed using the Max Planck Institute Earth System Model (MPI-ESM) version 1.2.01p1 \citep{Mauritsen2019}. The model used a coupled atmosphere-ocean-land configuration, consisting of ECHAM6 (atmosphere), MPIOM (ocean), JSBACH (land), OASIS3-MCT (rivers), and HAMOCC6 (ocean biogeochemestry). The Snowball Earth simulations were compared to and initialised from restart files from a pre-industrial control simulation (piControl). Runs with different CO$_2$ (2--16$\times\text{CO}_2$) concentrations were also conducted to compare the Snowball Earth stability to a more standard climate state. 
 
 \subsection{Simulating the Snowball Earth}
-
+\label{sec:runs}
 %Crude snowball transition runs were initially conducted by reducing the solar constant with 90\%, 80\%, 70\% nd 60\% for 30 years. After this, the soar constant was set as normal to see if a snowball state can be achieved during a short period of very strong forcing. This was done by changing the namelist and using the restart files of the previous runs. 
 
 To setup the model for a Snowball Earth state, restart files were modified to allow for Snowball-like initial conditions that would allow for a quick transition towards a stable state. The NetCDF restart files were modified by the use of NCL scripts. 
@@ -21,7 +21,9 @@ Since large ice growth in the MPIOM sub model results in a simulation crash in t
 
 The ice cut off correspond to an artificial energy source into the system, as ice is artificially melted when the exceed the max ice thickness. Thus, the energy input was was investigated via the \texttt{calc\_icecutoff} parameter for the entire time time series. The cumulative removed ice for every time step was multiplied by the corresponding grid area to find the total volume of ice removed. By using a density of \SI{910}{\kilogram\per\meter\cubed} and a latent heat of fusion of \SI{334}{\kelvin\joule\per\kilogram} the total energy gain was calculated. By dividing by the total by Earth's surface area a mean imbalance by this artificial heating was calculated. 
 
-The stability of the system was then investigated using the Gregory method \citep{Gregory2004}, which was furthermore done for the radiative components of \autoref{eq:lambda}--\ref{eq:CRE_sw}. Since the surface albedo feedback is the most crucial feedback for the snowball Earth, this was also investigated using the same method. 
+The stability of the system was then investigated using the Gregory method \citep{Gregory2004}, which was furthermore done for the radiative components of \autoref{eq:lambda}--\ref{eq:CRE_sw}. Since the surface albedo feedback is the most crucial feedback for the snowball Earth, this was also investigated using the same method. The full source code can be read about in \autoref{ap:code}.
 
-\subsection{Comparison with \citet{Renoult2023}}
+\subsection{Comparison with CO$_2$ forcing}
 The data was also compared to the results by \citet{Renoult2023}, who used the same model to illustrate the transition into a Snowball Earth state by lowering the concentration of CO$_2$ in the atmosphere. This allowed for a continuation of the work by \citet{Renoult2023} as the Snowball Earth run in this study used normal CO$_2$ concentrations, but with a Snowball Earth initial state. 
+
+In order to compare he calculated feedback parameters of the Snowball Earth, the same feedback parameters were calculated for an abrupt CO$_2$ forcing. This was done to give insight into the the SNowball Earths feedback parameters, and how they differ from feedback parameters after a doubling of CO$_2$. 

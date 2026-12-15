@@ -45,6 +45,12 @@ co2_latex = rf"Abrupt ${co2_factor}\times\text{{CO}}_2$"
 # Keep the original regression-line range
 xfit = np.linspace(-90, 5, 100)
 
+# Subfigure labels
+label_fontsize = 12
+label_fontweight = "bold"
+label_x = 0.023
+label_y = 1.03
+
 
 # ============================================================
 # LOAD DATA
@@ -291,6 +297,21 @@ def add_feedback_inset(ax, variable, fit_key):
 
     mark_inset(ax, axins, loc1=2, loc2=4, fc="none", ec="0.5", linewidth=0.8)
 
+def add_panel_label(ax, text):
+    ax.text(
+        label_x,
+        label_y,
+        text,
+        transform=ax.transAxes,
+        fontsize=label_fontsize,
+        fontweight=label_fontweight,
+        ha="left",
+        va="bottom",
+        color="black",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=2),
+        zorder=10,
+    )
+
 
 # ============================================================
 # FIGURE 1: SURFACE ALBEDO AND EFFECTIVE EMISSIVITY
@@ -323,12 +344,13 @@ ax.axhline(1, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
 ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
 ax.set_ylabel("Surface albedo", fontsize=12)
 
-ax.set_title("Surface albedo", fontsize=14)
+ax.set_title("Surface Albedo Response", fontsize=14)
 ax.set_xlim(-90, 5)
 ax.set_ylim(0, 1.1)
 legend = ax.legend(fontsize=10, loc="upper left")
 legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
+add_panel_label(ax, "(a)")
 
 add_feedback_inset(ax, "alpha", "fit_alpha")
 
@@ -352,12 +374,13 @@ ax.axhline(1, color="black", linewidth=0.8, alpha=0.5, linestyle="--")
 ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
 ax.set_ylabel("Effective emissivity", fontsize=12)
 
-ax.set_title("Effective emissivity", fontsize=14)
+ax.set_title("Effective Emissivity Response", fontsize=14)
 ax.set_xlim(-90, 5)
 ax.set_ylim(0, 1.1)
 legend = ax.legend(fontsize=10, loc="center left")
 legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
+add_panel_label(ax, "(b)")
 
 add_feedback_inset(ax, "epsilon", "fit_epsilon")
 
@@ -480,6 +503,7 @@ ax.set_ylim(-35, 55)
 legend = ax.legend(fontsize=10, loc="center", bbox_to_anchor=(0.7, 0.56))
 legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
+add_panel_label(ax, "(a)")
 
 
 # ------------------------------------------------------------
@@ -507,6 +531,7 @@ ax.set_ylim(-35, 55)
 legend = ax.legend(fontsize=10, loc="upper left")
 legend.get_frame().set_facecolor('whitesmoke')
 style_axes(ax)
+add_panel_label(ax, "(b)")
 
 
 # ------------------------------------------------------------

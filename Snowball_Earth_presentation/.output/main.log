@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  14 DEC 2026 11:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  15 DEC 2026 11:47
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -772,64 +772,72 @@ Package pdftex.def Info: Figures/logo_MISU_EN.pdf  used on input line 14.
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./Figures/logo_MISU_EN.pdf>] (./slides.tex [2
 
 ]
-<../plots/gregory_renoult_CLEAR.png, id=110, 853.2678pt x 353.4003pt>
+<../plots/compare_runs_CLEAR.png, id=110, 501.072pt x 355.5684pt>
+File: ../plots/compare_runs_CLEAR.png Graphic file (type png)
+<use ../plots/compare_runs_CLEAR.png>
+Package pdftex.def Info: ../plots/compare_runs_CLEAR.png  used on input line 17.
+(pdftex.def)             Requested size: 148.59055pt x 105.43974pt.
+ [3
+
+ <../plots/compare_runs_CLEAR.png>]
+<../plots/gregory_renoult_CLEAR.png, id=145, 853.2678pt x 353.4003pt>
 File: ../plots/gregory_renoult_CLEAR.png Graphic file (type png)
 <use ../plots/gregory_renoult_CLEAR.png>
-Package pdftex.def Info: ../plots/gregory_renoult_CLEAR.png  used on input line 17.
+Package pdftex.def Info: ../plots/gregory_renoult_CLEAR.png  used on input line 27.
 (pdftex.def)             Requested size: 260.78883pt x 108.01071pt.
 
-Overfull \hbox (5.08629pt too wide) in paragraph at lines 17--17
+Overfull \hbox (5.08629pt too wide) in paragraph at lines 27--27
  |  [] 
  []
 
-[3
+[4
 
  <../plots/gregory_renoult_CLEAR.png>]
-<../plots/snowball_subfig_maps.png, id=145, 693.792pt x 364.7226pt>
+<../plots/snowball_subfig_maps.png, id=178, 693.792pt x 364.7226pt>
 File: ../plots/snowball_subfig_maps.png Graphic file (type png)
 <use ../plots/snowball_subfig_maps.png>
-Package pdftex.def Info: ../plots/snowball_subfig_maps.png  used on input line 27.
+Package pdftex.def Info: ../plots/snowball_subfig_maps.png  used on input line 37.
 (pdftex.def)             Requested size: 297.17647pt x 156.22104pt.
- [4
-
- <../plots/snowball_subfig_maps.png>]
-<../plots/radiative_feedback_comparison_CLEAR.png, id=178, 934.9329pt x 353.4003pt>
-File: ../plots/radiative_feedback_comparison_CLEAR.png Graphic file (type png)
-<use ../plots/radiative_feedback_comparison_CLEAR.png>
-Package pdftex.def Info: ../plots/radiative_feedback_comparison_CLEAR.png  used on input line 36.
-(pdftex.def)             Requested size: 260.78883pt x 98.57932pt.
  [5
 
- <../plots/radiative_feedback_comparison_CLEAR.png>]
-<../plots/gregory_CRE_comparison_CLEAR.png, id=211, 859.2903pt x 353.4003pt>
-File: ../plots/gregory_CRE_comparison_CLEAR.png Graphic file (type png)
-<use ../plots/gregory_CRE_comparison_CLEAR.png>
-Package pdftex.def Info: ../plots/gregory_CRE_comparison_CLEAR.png  used on input line 45.
-(pdftex.def)             Requested size: 260.78883pt x 107.25037pt.
+ <../plots/snowball_subfig_maps.png>]
+<../plots/radiative_feedback_comparison_CLEAR.png, id=211, 862.422pt x 353.4003pt>
+File: ../plots/radiative_feedback_comparison_CLEAR.png Graphic file (type png)
+<use ../plots/radiative_feedback_comparison_CLEAR.png>
+Package pdftex.def Info: ../plots/radiative_feedback_comparison_CLEAR.png  used on input line 46.
+(pdftex.def)             Requested size: 260.78883pt x 106.86212pt.
  [6
 
+ <../plots/radiative_feedback_comparison_CLEAR.png>]
+<../plots/gregory_CRE_comparison_CLEAR.png, id=244, 859.2903pt x 353.4003pt>
+File: ../plots/gregory_CRE_comparison_CLEAR.png Graphic file (type png)
+<use ../plots/gregory_CRE_comparison_CLEAR.png>
+Package pdftex.def Info: ../plots/gregory_CRE_comparison_CLEAR.png  used on input line 55.
+(pdftex.def)             Requested size: 260.78883pt x 107.25037pt.
+ [7
+
  <../plots/gregory_CRE_comparison_CLEAR.png>]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 71.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 81.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 71.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 81.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 71.
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 81.
  (/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
-) [7
+) [8
 
-] [8
+] [9
 
 ]) (.output/main.bbl
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\translate ' on input line 1.
 
-) [9
+) [10
 
 ]
 \tf@nav=\write6
@@ -850,18 +858,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: A9D2E54EB389BBA7DCDAD9333DC265AB;367.
  ) 
 Here is how much of TeX's memory you used:
- 25934 strings out of 474222
- 544190 string characters out of 5748732
+ 25947 strings out of 474222
+ 544508 string characters out of 5748732
  1937975 words of memory out of 5000000
- 47658 multiletter control sequences out of 15000+600000
+ 47668 multiletter control sequences out of 15000+600000
  568698 words of font info for 73 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,15n,123p,572b,1005s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb>
-Output written on .output/main.pdf (9 pages, 2246624 bytes).
+Output written on .output/main.pdf (10 pages, 2412433 bytes).
 PDF statistics:
- 394 PDF objects out of 1000 (max. 8388607)
- 341 compressed objects within 4 object streams
- 29 named destinations out of 1000 (max. 500000)
- 100 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 428 PDF objects out of 1000 (max. 8388607)
+ 372 compressed objects within 4 object streams
+ 32 named destinations out of 1000 (max. 500000)
+ 105 words of extra memory for PDF output out of 10000 (max. 10000000)
 

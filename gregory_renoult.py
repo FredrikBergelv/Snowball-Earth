@@ -199,7 +199,7 @@ ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12
 
 ax.set_ylabel(r"Radiation imbalance change [W m$^{-2}$]", fontsize=12)
 
-ax.set_title("Gregory plot", fontsize=14)
+ax.set_title("Gregory Plot: TOA Radiative Response", fontsize=14)
 
 style_axes(ax)
 

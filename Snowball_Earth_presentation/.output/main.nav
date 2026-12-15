@@ -18,18 +18,20 @@
 \headcommand {\beamer@framepages {6}{6}}
 \headcommand {\slideentry {2}{0}{4}{7/7}{}{0}}
 \headcommand {\beamer@framepages {7}{7}}
-\headcommand {\beamer@sectionpages {1}{7}}
-\headcommand {\beamer@subsectionpages {1}{7}}
-\headcommand {\sectionentry {3}{Conclusion}{8}{Conclusion}{0}}
-\headcommand {\slideentry {3}{0}{0}{8/8}{}{0}}
+\headcommand {\slideentry {2}{0}{5}{8/8}{}{0}}
 \headcommand {\beamer@framepages {8}{8}}
 \headcommand {\beamer@sectionpages {1}{8}}
 \headcommand {\beamer@subsectionpages {1}{8}}
-\headcommand {\sectionentry {4}{\translate {References}}{9}{\translate {References}}{0}}
-\headcommand {\slideentry {4}{0}{0}{9/9}{}{0}}
+\headcommand {\sectionentry {3}{Conclusion}{9}{Conclusion}{0}}
+\headcommand {\slideentry {3}{0}{0}{9/9}{}{0}}
 \headcommand {\beamer@framepages {9}{9}}
-\headcommand {\beamer@partpages {1}{9}}
-\headcommand {\beamer@subsectionpages {1}{9}}
 \headcommand {\beamer@sectionpages {1}{9}}
-\headcommand {\beamer@documentpages {9}}
-\headcommand {\gdef \inserttotalframenumber {9}}
+\headcommand {\beamer@subsectionpages {1}{9}}
+\headcommand {\sectionentry {4}{\translate {References}}{10}{\translate {References}}{0}}
+\headcommand {\slideentry {4}{0}{0}{10/10}{}{0}}
+\headcommand {\beamer@framepages {10}{10}}
+\headcommand {\beamer@partpages {1}{10}}
+\headcommand {\beamer@subsectionpages {1}{10}}
+\headcommand {\beamer@sectionpages {1}{10}}
+\headcommand {\beamer@documentpages {10}}
+\headcommand {\gdef \inserttotalframenumber {10}}

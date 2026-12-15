@@ -100,8 +100,8 @@ for i, (plotdata, title) in enumerate(zip(plotdatas, plot_titles)):
 
 ax.scatter([], [], color="gray", marker="x", label="simulation crashed")
 ax.set_xlabel("Run length [yr]", fontsize=12)
-ax.set_ylabel(r"Temperature [$^\circ$C]", fontsize=12)
-ax.set_title("Global mean surface temperature", fontsize=14)
+ax.set_ylabel(r"Global mean surface temperature [$^\circ$C]", fontsize=12)
+ax.set_title("Snowball Evolution for Different Initial Conditions", fontsize=14)
 
 legend = ax.legend(loc="center right", fontsize=10, framealpha=0.5, bbox_to_anchor=(0.98, 0.50))
 legend.get_frame().set_facecolor('whitesmoke')

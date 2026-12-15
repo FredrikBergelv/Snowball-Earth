@@ -1,21 +1,22 @@
 # Fdb version 4
-["bibtex .output/main"] 1797244975.10466 ".output/main.aux" ".output/main.bbl" ".output/main" 1797245207.68352 0
+["bibtex .output/main"] 1797331675.1237 ".output/main.aux" ".output/main.bbl" ".output/main" 1797331677.80215 0
   "./Snowball-Earth.bib" 1796898849.71528 18173 442fb522842feebb6c871b3903dd673e ""
-  ".output/main.aux" 1797245207.38287 3244 c0d93ba47fbe92274412ef3adc09d2a3 "pdflatex"
+  ".output/main.aux" 1797331677.42531 3468 87c3b24b1ab007b20e0739e5c5044351 "pdflatex"
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
   (generated)
   ".output/main.bbl"
   ".output/main.blg"
   (rewritten before read)
-["pdflatex"] 1797245202.04894 "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" ".output/main.pdf" "main" 1797245207.6837 0
-  "../plots/gregory_CRE_comparison_CLEAR.png" 1797243896.81653 328576 15ae4b4b739419f857bad65ef4b08ecd ""
-  "../plots/gregory_renoult_CLEAR.png" 1797244223.11381 488229 15f126fb8c2e9268e59ce01624eeabc8 ""
-  "../plots/radiative_feedback_comparison_CLEAR.png" 1797243895.72352 310936 b70dedbbf234bd9a26825b1a57493a49 ""
+["pdflatex"] 1797331675.23603 "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" ".output/main.pdf" "main" 1797331677.80244 0
+  "../plots/compare_runs_CLEAR.png" 1797331369.77184 215276 f2d6e25a27715bc9ab11f8d4a83cc240 ""
+  "../plots/gregory_CRE_comparison_CLEAR.png" 1797331557.47824 329423 54fd074eddef8ad2aff17e34cb518085 ""
+  "../plots/gregory_renoult_CLEAR.png" 1797331472.07572 504603 d487f68b05e293860972711960d14329 ""
+  "../plots/radiative_feedback_comparison_CLEAR.png" 1797331556.30122 312075 c0a90f15a7a5ece8598862a7aba5816f ""
   "../plots/snowball_subfig_maps.png" 1796214981.18056 1562533 409347309613c9158fa6a208a8141194 ""
-  ".output/main.aux" 1797245207.38287 3244 c0d93ba47fbe92274412ef3adc09d2a3 "pdflatex"
-  ".output/main.bbl" 1797244975.19574 411 8342e193fca5c1cfe55f14a111419066 "bibtex .output/main"
-  ".output/main.nav" 1797245207.38387 1643 c1976a575cadfc1479047ff98b0c1d1e "pdflatex"
-  ".output/main.out" 1797245207.38387 367 a9d2e54eb389bba7dcdad9333dc265ab "pdflatex"
+  ".output/main.aux" 1797331677.42531 3468 87c3b24b1ab007b20e0739e5c5044351 "pdflatex"
+  ".output/main.bbl" 1797331675.22728 411 8342e193fca5c1cfe55f14a111419066 "bibtex .output/main"
+  ".output/main.nav" 1797331677.42631 1741 7f342e886c66454254aa40e3a9f7d60d "pdflatex"
+  ".output/main.out" 1797331677.42631 367 a9d2e54eb389bba7dcdad9333dc265ab "pdflatex"
   "/etc/texmf/web2c/texmf.cnf" 1732548902.53758 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" 1795180154.71393 367 73fe6d2910afe05d4ebb074ef8f2fc08 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -234,7 +235,7 @@
   "Other/Preamble.tex" 1797244761.66911 183 6d85fe3a5cefa61013e3f8f8a50f368d ""
   "Other/Title.tex" 1795178439.15091 1416 da3a397ca6a793133295dde88aba05c2 ""
   "main.tex" 1795180154.71393 367 73fe6d2910afe05d4ebb074ef8f2fc08 ""
-  "slides.tex" 1797245201.05381 2646 d8dbc726893c87fe2fb1247ee54905f1 ""
+  "slides.tex" 1797331667.86015 2869 bacee23bdedace6e90b68d3df64b2054 ""
   (generated)
   ".output/main.aux"
   ".output/main.log"
