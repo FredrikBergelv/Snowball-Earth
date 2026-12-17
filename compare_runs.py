@@ -9,7 +9,6 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
-
 # --------------------------------------------------
 # Settings
 # --------------------------------------------------
@@ -24,13 +23,19 @@ plotdatas = [
 plot_titles = [
     r"MPIOM -1.5$^\circ$C pot. temp. everywhere",
     "MPIOM -1.5$^\circ$C pot. temp. & 5m sea ice everywhere",
-    "MPIOM -1.5$^\circ$C pot. temp. & 5m sea ice everywhere, \nECHAM 5m sea ice everywhere",
-    "MPIOM -1.5$^\circ$C pot. temp. & 5m sea ice everywhere, \nECHAM 5m sea ice everywhere, JSBACH 95% snow cover"
+    "MPIOM -1.5$^\circ$C pot. temp. & 5m sea ice everywhere, \nECHAM & JSBACH 5m sea ice everywhere",
+    "MPIOM -1.5$^\circ$C pot. temp. & 5m sea ice everywhere, \nECHAM & JSBACH 5m sea ice everywhere, JSBACH 95% snow cover"
 ]
 
 data_dir = "data/"
 output_dir = "plots/"
+ctrl_file = data_dir + "piControl-CR-course_echam6_BOT_20yr_global_mean.nc"
 
+# Runs shorter than this (in years) are treated as crashed
+crash_limit = 45
+
+# Arrow text offsets (in points) for the crash annotations, cycled so labels do not overlap
+crash_offsets = [(30, 35), (30, -45), (-95, 35), (-95, -45)]
 
 show_YN = False
 
@@ -57,17 +62,25 @@ def style_axes(ax):
         ax.spines[side].set_linewidth(1.2)
         ax.spines[side].set_linestyle("-")
 
-    # Ticks and tick labels on the left and bottom
-    ax.yaxis.set_ticks_position("left")
-    ax.xaxis.set_ticks_position("bottom")
-
     # No grid
     ax.grid(False)
 
-    # Axis labels outside the panel, y-label on the left
+    # Axis labels outside the panel, y-label on the right
     ax.xaxis.set_label_coords(0.5, -0.08)
-    ax.yaxis.set_label_position("left")
-    ax.yaxis.set_label_coords(-0.08, 0.5)
+    ax.yaxis.set_label_position("right")
+    ax.yaxis.set_label_coords(1.02, 0.5)
+
+
+# --------------------------------------------------
+# Control reference
+# --------------------------------------------------
+
+ds_ctrl = xr.open_dataset(ctrl_file)
+
+Tctrl = float(ds_ctrl["tsurf"].squeeze() - 273.15)
+Nctrl = float((ds_ctrl["trad0"] + ds_ctrl["srad0"]).squeeze())
+
+ds_ctrl.close()
 
 
 # --------------------------------------------------
@@ -75,6 +88,10 @@ def style_axes(ax):
 # --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(7, 5))
+
+all_dT = []
+all_dN = []
+crash_count = 0
 
 for i, (plotdata, title) in enumerate(zip(plotdatas, plot_titles)):
 
@@ -86,29 +103,83 @@ for i, (plotdata, title) in enumerate(zip(plotdatas, plot_titles)):
     time = ds_global["time"].values / 1e4
     time = (np.round(time,0) + (np.round(time,2)-np.round(time,0)) / 0.12) -1850
 
-    ax.plot(time, temperature.values, color=f"C{len(plotdatas)-i-1}", label=title, zorder=3)
+    N = (ds_global["trad0"] + ds_global["srad0"]).values.squeeze()
 
-    if time[-1] < 45:
-        ax.scatter(time[-1], temperature.values[-1], color=f"C{len(plotdatas)-i-1}", marker="x", zorder=4)
+    dT = np.atleast_1d(temperature.values - Tctrl)
+    dN = np.atleast_1d(N - Nctrl)
+    time = np.atleast_1d(time)
 
-    print(f"{plotdata}: final temperature {float(temperature.values[-1]):.2f} °C")
+    all_dT.append(dT)
+    all_dN.append(dN)
+
+    color = f"C{len(plotdatas)-i-1}"
+
+    ax.plot(dT, dN, color=color, label=title, zorder=3)
+
+    # Crashed run: marker, arrow and text with the crash year
+    if time[-1] < crash_limit:
+        crash_year = int(np.round(time[-1]))
+
+        ax.scatter(dT[-1], dN[-1], color=color, marker="x", zorder=5)
+
+        offset = crash_offsets[crash_count % len(crash_offsets)]
+        crash_count += 1
+
+        position= (dT[-1], dN[-1])
+        if i==0:
+            position= (dT[-1]+1, dN[-1])
+        if i==1:
+            position= (dT[-1]+1, dN[-1]-1)
+        if i==2:
+            position= (dT[-1]-0.5, dN[-1]+1.5)
+
+        ax.annotate(
+            f"Crashed at year {crash_year}",
+            xy=position,
+            xytext=offset,
+            textcoords="offset points",
+            fontsize=10,
+            color=color,
+            ha="left",
+            va="center",
+            arrowprops=dict(arrowstyle="->", color=color, linewidth=0.8, linestyle="--"),
+            zorder=6,
+        )
+
+    print(f"{plotdata}: dT range [{np.nanmin(dT):.1f}, {np.nanmax(dT):.1f}], dN range [{np.nanmin(dN):.1f}, {np.nanmax(dN):.1f}], n = {len(dT)}, last year = {time[-1]:.1f}")
+
+    ds_global.close()
 
 
 # --------------------------------------------------
 # Formatting
 # --------------------------------------------------
 
-ax.scatter([], [], color="gray", marker="x", label="simulation crashed")
-ax.set_xlabel("Run length [yr]", fontsize=12)
-ax.set_ylabel(r"Global mean surface temperature [$^\circ$C]", fontsize=12)
-ax.set_title("Snowball Evolution for Different Initial Conditions", fontsize=14)
+all_dT = np.concatenate(all_dT)
+all_dN = np.concatenate(all_dN)
 
-legend = ax.legend(loc="center right", fontsize=10, framealpha=0.5, bbox_to_anchor=(0.98, 0.50))
-legend.get_frame().set_facecolor('whitesmoke')
-ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-ax.set_ylim(-65, 0)
+ax.scatter([], [], color="gray", marker="x", label="simulation crashed")
+
+ax.set_xlabel(r"Global mean surface temperature change [$^\circ$C]", fontsize=12)
+ax.set_ylabel(r"Radiation imbalance change [W m$^{-2}$]", fontsize=12)
+ax.set_title("Gregory Plot for Different Initial Conditions", fontsize=14)
 
 style_axes(ax)
+
+# Extra room (as a fraction of the data range) so the legend fits inside the plot
+xrange_ = np.nanmax(all_dT) - np.nanmin(all_dT)
+yrange_ = np.nanmax(all_dN) - np.nanmin(all_dN)
+
+x_extra = 0.1   # more room on the left (fraction of the x data range)
+y_extra = 0.8   # more room below the data (fraction of the y data range)
+
+ax.set_xlim(np.nanmin(all_dT) - x_extra * xrange_, max(np.nanmax(all_dT), 0) + 0.05 * xrange_)
+ax.set_ylim(np.nanmin(all_dN) - y_extra * yrange_, max(np.nanmax(all_dN), 0) + 0.05 * yrange_)
+
+style_axes(ax)
+
+legend = ax.legend(loc="lower left", fontsize=10, framealpha=0.5)
+legend.get_frame().set_facecolor('whitesmoke')
 
 fig.tight_layout()
 
@@ -117,7 +188,7 @@ fig.tight_layout()
 # Save and show
 # --------------------------------------------------
 
-savename = "compare_runs_CLEAR"
+savename = "gregory_runs_CLEAR"
 fig.savefig(output_dir + savename + ".png", dpi=300, bbox_inches="tight")
 
 print("Saved:", output_dir + savename + ".png")

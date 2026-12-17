@@ -1,0 +1,130 @@
+\begin{frame}{Introduction}
+  \section{Introduction}
+
+  Your content here.
+\end{frame}
+
+\begin{frame}{Background}
+    \begin{align}
+    N &= \frac{S_0}{4}(1-\alpha) - \epsilon\sigma T_s^4 \implies \\
+    \lambda &= -\frac{S_0}{4}\frac{\mathrm{d}\alpha}{\mathrm{d}T_s} -\sigma T_s^4\frac{\mathrm{d}\epsilon}{\mathrm{d}T_s} -4\epsilon\sigma T_s^3
+    \label{eq:lambda}
+    \end{align}
+\end{frame}
+
+\begin{frame}{The Research Question}
+    \subsection{The Research question}
+    \begin{enumerate}
+    \item Can a stable hard Snowball Earth state with normal solar constant and CO$_2$ levels be achieved for the MPI-ESM 1.2.01p7 model under the right initial conditions?
+    \item How do radiative feedback mechanisms contribute to the stability of this state?
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Methodology}
+    \section{Methodology}
+    \begin{enumerate}
+        \item MPIOM -1.5 ${}^\circ$C pot. temp. everywhere,
+        \item MPIOM -1.5 ${}^\circ$C pot. temp. and 5 m sea ice everywhere,
+        \item MPIOM -1.5 ${}^\circ$C pot. temp. and 5 m sea ice everywhere, ECHAM 5m sea ice everywhere,
+        \item MPIOM -1.5 ${}^\circ$C pot. temp. and 5 m sea ice everywhere, ECHAM 5m sea ice everywhere, JSBACH 95\% snow cover.
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Results, The simukations}
+  \section{Results}
+   \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\textwidth]{../plots/compare_runs_CLEAR.png}
+    \caption{...} 
+    \label{fig:runs}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results, Gregory plots}
+    
+\begin{figure}
+    \hspace*{0.15\textwidth}
+    \includegraphics[width=0.86\textwidth]{../plots/gregory_renoult_CLEAR.png}
+    \caption{...}
+    \label{fig:renoult}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Results, Maps}
+
+\begin{figure}[H]
+    \includegraphics[width=0.98\textwidth]{../plots/snowball_subfig_maps.png}
+    \caption{Sea ice, snow depth, and surface temperature during the last year of the Snowball Earth simulation.} 
+    \label{fig:maps}
+\end{figure} 
+
+\end{frame}
+
+\begin{frame}{Results, Radiative feedback}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.86\textwidth]{../plots/radiative_feedback_comparison_CLEAR.png}
+    \caption{...}
+    \label{fig:feedback}
+\end{figure} 
+\end{frame}
+
+\begin{frame}{Results, CRE}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.86\textwidth]{../plots/gregory_CRE_comparison_CLEAR.png}
+    \caption{...}
+    \label{fig:CRE}
+\end{figure}
+\end{frame}
+
+
+\begin{frame}{Feedbacks}
+
+\begin{table}[H]
+\centering
+\caption{Radiative and cloud feedback parameters for the Snowball Earth and abrupt CO$_2$ experiments.}
+\label{tab:radiative_feedbacks_CRE}
+\begin{tabular}{lcc}
+\hline
+\textbf{Feedback parameter} [\si{\watt\per\meter\squared\per\kelvin}] & \textbf{Snowball} & \textbf{Abrupt $2\times\text{CO}_2$} \\
+\hline
+Planetary albedo feedback & \num{0.809} $\pm$ \num{0.005} & \num{-0.044} $\pm$ \num{0.231} \\
+Surface albedo feedback & \num{0.632} $\pm$ \num{0.011} & \num{1.001} $\pm$ \num{0.089} \\
+Emissivity feedback & \num{0.893} $\pm$ \num{0.004} & \num{1.867} $\pm$ \num{0.114} \\
+Planck feedback & \num{-2.286} & \num{-3.279} \\
+LW CRE & \num{0.334} $\pm$ \num{0.004} & \num{0.381} $\pm$ \num{0.084} \\
+SW CRE & \num{-0.177} $\pm$ \num{0.001} & \num{-0.849} $\pm$ \num{0.253} \\
+Total CRE & \num{0.156} $\pm$ \num{0.004} & \num{-0.468} $\pm$ \num{0.248} \\
+\hline
+\textbf{Total planetary feedback} & \textbf{\num{-0.577} $\pm$ \num{0.005}} & \textbf{\num{-1.460} $\pm$ \num{0.279}} \\
+\hline
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+\begin{frame}{Conclusion}
+      \section{Conclusion}
+\end{frame}
+
+\begin{frame}{Questions}
+    Questions? 
+\end{frame}
+
+
+\begin{frame}{Fire and Ice, by \citet{Frost1920}}
+  \center
+  \begin{verse} 
+     Some say the world will end in fire, \\
+     \hspace{1cm}Some say in ice.\\
+     From what I've tasted of desire \\
+     I hold with those who favor fire.\\
+     \hspace{1cm}But if it had to perish twice,\\
+     I think I know enough of hate\\
+     \hspace{1cm}To say that for destruction ice\\
+     Is also great\\
+     \hspace{1cm}And would suffice. 
+\end{verse}
+\end{frame}       

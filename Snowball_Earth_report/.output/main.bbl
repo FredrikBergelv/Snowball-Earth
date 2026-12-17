@@ -1,9 +1,20 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Arrhenius(1896)]{Arrhenius1896}
+Svante Arrhenius.
+\newblock \emph{{\"Uber den Einfluss des atmosph\"arischen Kohlens\"aure-gehalts auf die Temperatur der Erdoberfl\"ache}}.
+\newblock {Bihang till Kongl. Svenska Vetenskaps-Akademiens Handlingar, K. Svenska Vetenskaps-Akademien, Stockholm}. Stockholm, 1896.
+
+\bibitem[Cowen(2013)]{Cowen2013}
+Richard Cowen.
+\newblock \emph{History of {{Life}}}.
+\newblock New {{York Academy}} of {{Sciences Series}}. John Wiley \& Sons, Incorporated, Newark, 1st ed edition, 2013.
+\newblock ISBN 978-1-118-51093-3.
 
 \bibitem[Fourier(1824)]{Fourier1824}
 Joseph Jean-Baptiste Fourier.
@@ -16,6 +27,13 @@ J.~M. Gregory, W.~J. Ingram, M.~A. Palmer, G.~S. Jones, P.~A. Stott, R.~B. Thorp
 \newblock \emph{Geophysical Research Letters}, 31\penalty0 (3):\penalty0 2003GL018747, February 2004.
 \newblock ISSN 0094-8276, 1944-8007.
 \newblock \doi{10.1029/2003GL018747}.
+
+\bibitem[Harland(1964)]{Harland1964}
+W.~B. Harland.
+\newblock Critical evidence for a great infra-{{Cambrian}} glaciation.
+\newblock \emph{Geologische Rundschau}, 54\penalty0 (1):\penalty0 45--61, May 1964.
+\newblock ISSN 1432-1149.
+\newblock \doi{10.1007/BF01821169}.
 
 \bibitem[Hartmann(2016)]{Hartmann2016}
 Dennis~L. Hartmann.

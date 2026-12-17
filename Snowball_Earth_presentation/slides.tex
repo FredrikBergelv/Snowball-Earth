@@ -1,98 +1,543 @@
-\begin{frame}{Introduction}
-  \section{Introduction}
+% ============================================================
+% INTRODUCTION
+% ============================================================
 
-  Your content here.
-\end{frame}
-
-
-
-\begin{frame}{Results, The simukations}
-  \section{Results}
-   \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.49\textwidth]{../plots/compare_runs_CLEAR.png}
-    \caption{...} 
-    \label{fig:runs}
-\end{figure}
-\end{frame}
-
-\begin{frame}{Results, Gregory plots}
-    
-\begin{figure}
-    \hspace*{0.15\textwidth}
-    \includegraphics[width=0.86\textwidth]{../plots/gregory_renoult_CLEAR.png}
-    \caption{...}
-    \label{fig:renoult}
-\end{figure}
-\end{frame}
-
-\begin{frame}{Results, Maps}
-
-\begin{figure}[H]
-    \includegraphics[width=0.98\textwidth]{../plots/snowball_subfig_maps.png}
-    \caption{Sea ice, snow depth, and surface temperature during the last year of the Snowball Earth simulation.} 
-    \label{fig:maps}
-\end{figure} 
-
-\end{frame}
-
-\begin{frame}{Results, Radiative feedback}
-\begin{figure}
-    \centering
-    \includegraphics[width=0.86\textwidth]{../plots/radiative_feedback_comparison_CLEAR.png}
-    \caption{...}
-    \label{fig:feedback}
-\end{figure} 
-\end{frame}
-
-\begin{frame}{Results, CRE}
-\begin{figure}
-    \centering
-    \includegraphics[width=0.86\textwidth]{../plots/gregory_CRE_comparison_CLEAR.png}
-    \caption{...}
-    \label{fig:CRE}
-\end{figure}
-\end{frame}
-
-
-\begin{frame}{Feedbacks}
-
-\begin{table}
-\centering
-\caption{Radiative and cloud feedback parameters for the Snowball Earth and abrupt CO$_2$ experiments.}
-\label{tab:radiative_feedbacks_CRE}
-\begin{tabular}{lcc}
-\hline
-\textbf{Feedback parameter} [\si{\watt\per\meter\squared\per\kelvin}] & \textbf{Snowball} & \textbf{Abrupt $2\times\text{CO}_2$} \\
-\hline
-Planetary albedo feedback & \num{0.809} $\pm$ \num{0.005} & \num{-0.044} $\pm$ \num{0.231} \\
-Surface albedo feedback & \num{0.860} $\pm$ \num{0.008} & \num{2.077} $\pm$ \num{0.182} \\
-Emissivity feedback & \num{0.893} $\pm$ \num{0.004} & \num{1.867} $\pm$ \num{0.114} \\
-Planck feedback & \num{-2.286} & \num{-3.279} \\
-LW CRE & \num{0.334} $\pm$ \num{0.004} & \num{0.381} $\pm$ \num{0.084} \\
-SW CRE & \num{-0.177} $\pm$ \num{0.001} & \num{-0.849} $\pm$ \num{0.253} \\
-Total CRE & \num{0.156} $\pm$ \num{0.004} & \num{-0.468} $\pm$ \num{0.248} \\
-\hline
-\textbf{Total planetary feedback} & \textbf{\num{-0.577} $\pm$ \num{0.005}} & \textbf{\num{-1.460} $\pm$ \num{0.279}} \\
-\hline
-\end{tabular}
-\end{table}
-
-\end{frame}
-
+\section{Introduction}
 
 \begin{frame}{Fire and Ice, by \citet{Frost1920}}
-  \section{Conclusion}
-  \center
-  \begin{verse} 
-     Some say the world will end in fire, \\
-     \hspace{1cm}Some say in ice.\\
-     From what I've tasted of desire \\
-     I hold with those who favor fire.\\
-     \hspace{1cm}But if it had to perish twice,\\
-     I think I know enough of hate\\
-     \hspace{1cm}To say that for destruction ice\\
-     Is also great\\
-     \hspace{1cm}And would suffice. 
-\end{verse}
-\end{frame}       
+
+    \begin{columns}[c,onlytextwidth]
+
+        \column{0.62\textwidth}
+
+        \centering
+
+        \begin{verse}
+            Some say the world will end in fire, \\
+            \hspace{1cm}Some say in ice.\\
+            From what I've tasted of desire \\
+            I hold with those who favor fire.\\
+            \hspace{1cm}But if it had to perish twice,\\
+            I think I know enough of hate\\
+            \hspace{1cm}To say that for destruction ice\\
+            Is also great\\
+            \hspace{1cm}And would suffice. 
+        \end{verse}
+
+        \column{0.38\textwidth}
+
+        \centering
+
+        \includegraphics[width=\linewidth]
+        {Figures/Robert_Frost.jpg}
+
+        \vspace{0.2cm}
+
+        {\footnotesize Robert Frost}
+
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{Snowball Earth}
+
+    \begin{columns}[c,onlytextwidth]
+
+        \column{0.52\textwidth}
+
+        \begin{itemize}
+            \item \citet{Fourier1824}: Greenhouse effect
+            \item \citet{Arrhenius1896}: CO$_2$ and temperature
+            \item \Citet{Harland1964}: Tropical glaciation
+            \item \Citet{Kirschvink1992}: Snowball Earth hypothesis
+            \item \citet{Renoult2026,Voigt2012,Voigt2011,Voigt2010} showed transition, end state?
+            \item Slushy or hard Snowball?
+
+        \end{itemize}
+        \column{0.48\textwidth}
+
+        \centering
+        \includegraphics[width=\linewidth]
+        {../plots/snowball_globe.png}
+
+    \end{columns}
+
+\end{frame}
+
+
+
+\begin{frame}{Research questions}
+
+    \begin{enumerate}
+        \item Can a stable hard Snowball Earth state with normal
+        solar constant and CO$_2$ levels be achieved for the
+        MPI-ESM model under the right initial conditions?
+
+        \vspace{0.7cm}
+
+        \item How do radiative feedback mechanisms contribute
+        to the stability of this state?
+    \end{enumerate}
+
+        \vspace{0.5cm}
+
+        \textbf{Could Earth become completely ice covered?}
+
+\end{frame}
+
+
+% ============================================================
+% BACKGROUND
+% ============================================================
+
+\section{Background}
+
+\begin{frame}{Radiative feedbacks}
+
+    \begin{align}
+        N =& \frac{S_0}{4}(1-\alpha)
+        - \epsilon\sigma T_s^4 \\
+        \lambda =&
+        -\frac{S_0}{4}\frac{\mathrm{d}\alpha}{\mathrm{d}T_s}-\sigma T_s^4\frac{\mathrm{d}\epsilon}{\mathrm{d}T_s}-4\epsilon\sigma T_s^3
+    \end{align}
+
+    \vspace{0.4cm}
+
+    \begin{center}
+        \begin{tabular}{lc}
+            \hline
+            \textbf{Feedback} & \textbf{Effect} \\
+            \hline
+            Surface albedo & Ice and snow reflectivity \\
+            Emissivity & Atmospheric greenhouse effect \\
+            Planck & Thermal radiation response \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    
+
+\end{frame}
+
+
+
+\begin{frame}{Cloud radiative effect}
+
+    \begin{equation*}
+        \mathrm{CRE} =
+        N_{\mathrm{all sky}}-N_{\mathrm{clear sky}}
+    \end{equation*}
+
+    \vspace{0.5cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \column{0.5\textwidth}
+        \centering
+        \textbf{Short-wave CRE}
+
+        \vspace{0.2cm}
+
+        Cloud albedo effect
+
+        \vspace{0.3cm}
+
+        \textbf{Cooling}
+
+        \column{0.5\textwidth}
+        \centering
+        \textbf{Long-wave CRE}
+
+        \vspace{0.2cm}
+
+        Cloud greenhouse effect
+
+        \vspace{0.3cm}
+
+        \textbf{Warming}
+
+    \end{columns}
+
+    \vspace{0.7cm}
+
+    \begin{center}
+        \textit{Strongly dependent on the underlying climate state}
+    \end{center}
+
+\end{frame}
+
+
+% ============================================================
+% METHODOLOGY
+% ============================================================
+
+\section{Methodology}
+
+\begin{frame}{Model configuration, and the four runs}
+
+    \begin{center}
+        \Large
+        \textbf{MPI-ESM 1.2.01p1}
+    \end{center}
+
+    \begin{center}
+        Modified NetCDF restart files using NCL
+    \end{center}
+
+    \vspace{0.4cm}
+
+    \begin{enumerate}
+        \item Remove the ocean heat reservoir
+        \item Initialise ocean sea ice
+        \item Initialise atmospheric and land sea ice, 
+        \item Initialise land snow cover
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}{The sea ice thickness problem}
+
+    \begin{center}
+        \begin{tabular}{lcc}
+            \hline
+            & Default & Modified \\
+            \hline
+            \texttt{rice\_cutoff\_factor} & 0.9 & 0.7 \\
+            Maximum ice thickness & $\sim 12.2$ m & $\sim7.5$ m \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.5cm}
+
+    \begin{itemize}
+        \item Prevents crashes in the MPIOM baroclinic subsystem.
+        \item Excess ice is artificially melted.
+        \item Introduces an artificial energy source.
+    \end{itemize}
+
+    \vspace{0.5cm}
+
+    \begin{center}
+        \Large
+        \textbf{How large is the artificial energy input?}
+    \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Artificial energy input}
+
+    \begin{equation*}
+        E_{\mathrm{artificial}} =
+        V_{\mathrm{removed}}\rho_i L_f
+    \end{equation*}
+
+    \begin{equation*}
+        N_{\mathrm{artificial}} =
+        \frac{E_{\mathrm{artificial}}}
+        {A_{\mathrm{Earth}}\Delta t}
+    \end{equation*}
+
+    \vspace{0.5cm}
+
+    \begin{center}
+
+        {\Huge
+        \textbf{1.94 W m$^{-2}$}}
+
+        \vspace{0.2cm}
+
+        Mean artificial energy input
+
+    \end{center}
+
+    \vspace{0.5cm}
+
+
+\end{frame}
+
+
+
+% ============================================================
+% RESULTS
+% ============================================================
+
+\section{Results}
+
+\begin{frame}{Results: The four experiments}
+
+    \begin{center}
+        \includegraphics[width=0.95\textwidth]
+        {../plots/gregory_runs_CLEAR.png}
+    \end{center}
+
+    \vspace{0.2cm}
+
+    \begin{itemize}
+        \item Runs 1--3: Segmentation faults during convection calculations.
+        \item Run 4: Successful 50-year simulation.
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Results: A hard Snowball Earth}
+
+    \begin{center}
+        \includegraphics[width=0.98\textwidth]
+        {../plots/snowball_subfig_maps.png}
+    \end{center}
+
+    \vspace{0.2cm}
+
+    \begin{center}
+        \textbf{Complete oceanic ice cover, including the equator.}
+    \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Results: Gregory plot}
+
+    \begin{center}
+        \includegraphics[width=0.95\textwidth]
+        {../plots/gregory_renoult_CLEAR.png}
+    \end{center}
+
+    \vspace{0.2cm}
+
+    \begin{itemize}
+        \item Negative slope: restoring radiative response.
+        \item Snowball temperature evolution continues the
+        transition described by \citet{Renoult2026}.
+        \item Suggests a possible climate bistability.
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Results: Radiative feedbacks}
+
+    \begin{center}
+        \includegraphics[width=0.92\textwidth]
+        {../plots/radiative_feedback_comparison_CLEAR.png}
+    \end{center}
+
+    \vspace{0.2cm}
+
+    \begin{itemize}
+        \item Consistently higher surface albedo.
+        \item Higher effective emissivity.
+        \item Weaker emissivity feedback, water vapour feedback dependent on Clausius--Clapeyron.
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Results: Cloud radiative effect}
+
+    \begin{center}
+        \includegraphics[width=0.92\textwidth]
+        {../plots/gregory_CRE_comparison_CLEAR.png}
+    \end{center}
+
+    \vspace{0.2cm}
+
+    \begin{itemize}
+        \item LW CRE: Similar feedback in both experiments.
+        \item SW CRE: Negative feedback in both experiments, but flatter for Snowball. Cloud over ice interaction.
+        \item Total CRE changes sign between climate states.
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Comparing radiative feedbacks}
+
+    \centering
+
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Feedback parameter}
+        & \textbf{Snowball}
+        & \textbf{Abrupt $2\times$CO$_2$} \\
+        \hline
+        Planetary albedo
+        & $0.809\pm0.005$
+        & $-0.044\pm0.231$ \\
+
+        Surface albedo
+        & $0.632\pm0.011$
+        & $1.001\pm0.089$ \\
+
+        Emissivity
+        & $0.893\pm0.004$
+        & $1.867\pm0.114$ \\
+
+        Planck
+        & $-2.286$
+        & $-3.279$ \\
+
+        LW CRE
+        & $0.334\pm0.004$
+        & $0.381\pm0.084$ \\
+
+        SW CRE
+        & $-0.177\pm0.001$
+        & $-0.849\pm0.253$ \\
+
+        Total CRE
+        & $0.156\pm0.004$
+        & $-0.468\pm0.248$ \\
+        \hline
+
+        \textbf{Total planetary}
+        & $\mathbf{-0.577\pm0.005}$
+        & $\mathbf{-1.460\pm0.279}$ \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.3cm}
+
+    {\footnotesize
+    Units: W m$^{-2}$ K$^{-1}$}
+
+    \vspace{0.4cm}
+
+    \begin{center}
+        \textbf{Both states have negative total feedback.}
+    \end{center}
+
+\end{frame}
+
+
+% ============================================================
+% CONCLUSION
+% ============================================================
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion: A hard Snowball Earth is possible}
+
+    \begin{center}
+        \Large
+        \textbf{A hard Snowball state was achieved}
+    \end{center}
+
+    \vspace{0.4cm}
+
+    \begin{itemize}
+        \item Normal solar constant.
+        \item Pre-industrial CO$_2$.
+    \end{itemize}
+
+    \vspace{0.5cm}
+
+    \begin{center}
+        \Large
+        \[
+            \lambda_{\mathrm{Snowball}}
+            = -0.577\ \mathrm{W\,m^{-2}\,K^{-1}}
+        \]
+    \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Conclusion: What makes the Snowball stable?}
+
+    \begin{center}
+        \begin{tabular}{lcc}
+            \hline
+            & Snowball & $2\times$CO$_2$ \\
+            \hline
+            Surface albedo feedback (+) & Weaker & Stronger \\
+            Emissivity feedback (+)  & Weaker & Stronger \\
+            Planck feedback (-) & Weaker & Stronger \\
+            Total CRE & Positive & Negative \\
+            \hline
+        \end{tabular}
+    \end{center}
+
+    \vspace{0.5cm}
+
+    \begin{itemize}
+        \item High surface albedo reduces further albedo feedback.
+        \item Reduced water vapour weakens the greenhouse response.
+        \item Cloud radiative effects depend strongly on climate state.
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \begin{center}
+        \textbf{The combined feedback remains negative.}
+    \end{center}
+
+\end{frame}
+
+
+\begin{frame}{Limitations and future work}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \column{0.5\textwidth}
+
+        \textbf{Limitations}
+
+        \begin{itemize}
+            \item Artificial ice melting:
+            1.94 W m$^{-2}$.
+            \item Only one successful experiment.
+            \item Model-dependent results?
+            \item Stability on what timescale?
+        \end{itemize}
+
+        \column{0.5\textwidth}
+
+        \textbf{Future work}
+
+        \begin{itemize}
+            \item Improve sea ice numerics.
+            \item Investigate individual feedbacks.
+            \item Longer simulations.
+            \item Test initial-condition sensitivity.
+            \item Investigate long-term CO$_2$ accumulation.
+        \end{itemize}
+
+    \end{columns}
+
+    \vspace{0.5cm}
+
+    \begin{center}
+        \textbf{Short-term stability does not necessarily
+        imply geological stability.}
+    \end{center}
+
+\end{frame}
+
+
+% ============================================================
+% QUESTIONS
+% ============================================================
+
+\begin{frame}[plain]
+
+    \centering
+    \vspace{0.1cm}
+    {\Huge \textbf{Questions?}}
+
+    \includegraphics[width=0.75\textwidth]
+    {../plots/snowball_globe.png}
+
+    \textit{(Actual image of my Snowball Earth simulation)}
+
+
+\end{frame}
+
+
+% ============================================================
+% FIRE AND ICE
+% ============================================================
+
+

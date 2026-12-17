@@ -142,7 +142,10 @@ def calculate_feedbacks(ds, skip, experiment_name):
     trad_all = get_array(ds, "trad0")
     srad_all = get_array(ds, "srad0")
     srad0u_all = get_array(ds, "srad0u")
-    alpha_all = get_array(ds, "albedo")
+    srads_all = get_array(ds, "srads")
+    sradsu_all = get_array(ds, "sradsu")
+    alpha_all = -sradsu_all / (srads_all - sradsu_all)
+    #alpha_all = get_array(ds, "albedo")
 
     OLR_all = -trad_all
 
@@ -192,11 +195,18 @@ def calculate_feedbacks(ds, skip, experiment_name):
 
     # Approximate feedback components
     lambda_alpha = -(S0 / 4.0) * fit_planetary.slope
+    lambda_alpha_surface = -(S0 / 4.0) * fit_alpha.slope
     lambda_epsilon = -SIGMA * mean_Ts**4 * fit_epsilon.slope
     lambda_planck = -4.0 * mean_epsilon * SIGMA * mean_Ts**3
 
     # Direct total radiative response
     lambda_total = fit_N.slope
+
+    # Uncertainties (standard error of the regression slope, scaled like each feedback)
+    err_alpha = (S0 / 4.0) * fit_planetary.stderr
+    err_alpha_surface = (S0 / 4.0) * fit_alpha.stderr
+    err_epsilon = SIGMA * mean_Ts**4 * fit_epsilon.stderr
+    err_total = fit_N.stderr
 
     return {
         "name": experiment_name,
@@ -211,6 +221,7 @@ def calculate_feedbacks(ds, skip, experiment_name):
         "epsilon_fit": epsilon_fit,
         "N_fit": N_fit,
         "fit_alpha": fit_alpha,
+        "lambda_alpha_surface": lambda_alpha_surface,
         "fit_planetary": fit_planetary,
         "fit_epsilon": fit_epsilon,
         "fit_N": fit_N,
@@ -221,6 +232,10 @@ def calculate_feedbacks(ds, skip, experiment_name):
         "mean_Ts": mean_Ts,
         "mean_epsilon": mean_epsilon,
         "skip": skip,
+        "err_alpha": err_alpha,
+        "err_alpha_surface": err_alpha_surface,
+        "err_epsilon": err_epsilon,
+        "err_total": err_total,
     }
 
 
@@ -575,36 +590,46 @@ fig.savefig(output_dir + "gregory_CRE_comparison_CLEAR.png", dpi=300, bbox_inche
 # LATEX TABLE
 # ============================================================
 
+# ============================================================
+# LATEX TABLE
+# ============================================================
+
+def pm(value, error):
+    return rf"\num{{{value:.3f}}} $\pm$ \num{{{error:.3f}}}"
+
+def num(value):
+    return rf"\num{{{value:.3f}}}"
+
+sc = snow_cre["fits"]
+cc = co2_cre["fits"]
+
 print("\n\nLATEX TABLE")
 print("-----------")
 
 print(r"\begin{table}[H]")
 print(r"\centering")
 print(r"\caption{Radiative and cloud feedback parameters for the Snowball Earth and abrupt CO$_2$ experiments.}")
-print(r"\label{tab:radiative_feedbacks}")
+print(r"\label{tab:radiative_feedbacks_CRE}")
 print(r"\begin{tabular}{lcc}")
 print(r"\hline")
-print(rf"\textbf{{Feedback parameter}} & \textbf{{Snowball}} & \textbf{{{co2_latex}}} \\")
+print(rf"\textbf{{Feedback parameter}} [\si{{\watt\per\meter\squared\per\kelvin}}] & \textbf{{Snowball}} & \textbf{{{co2_latex}}} \\")
 print(r"\hline")
 
-print(f"Planetary albedo feedback & {snow['lambda_alpha']:.3f} & {co2['lambda_alpha']:.3f} \\\\")
-print(f"Emissivity feedback & {snow['lambda_epsilon']:.3f} & {co2['lambda_epsilon']:.3f} \\\\")
-print(f"Planck feedback & {snow['lambda_planck']:.3f} & {co2['lambda_planck']:.3f} \\\\")
-print(f"Total feedback ($dN/dT_s$) & {snow['lambda_total']:.3f} & {co2['lambda_total']:.3f} \\\\")
+print("Planetary albedo feedback & " + pm(snow["lambda_alpha"], snow["err_alpha"]) + " & " + pm(co2["lambda_alpha"], co2["err_alpha"]) + r" \\")
+print("Surface albedo feedback & " + pm(snow["lambda_alpha_surface"], snow["err_alpha_surface"]) + " & " + pm(co2["lambda_alpha_surface"], co2["err_alpha_surface"]) + r" \\")
+print("Emissivity feedback & " + pm(snow["lambda_epsilon"], snow["err_epsilon"]) + " & " + pm(co2["lambda_epsilon"], co2["err_epsilon"]) + r" \\")
+print("Planck feedback & " + num(snow["lambda_planck"]) + " & " + num(co2["lambda_planck"]) + r" \\")
+print("LW CRE & " + pm(sc["CRE_LW"].slope, sc["CRE_LW"].stderr) + " & " + pm(cc["CRE_LW"].slope, cc["CRE_LW"].stderr) + r" \\")
+print("SW CRE & " + pm(sc["CRE_SW"].slope, sc["CRE_SW"].stderr) + " & " + pm(cc["CRE_SW"].slope, cc["CRE_SW"].stderr) + r" \\")
+print("Total CRE & " + pm(sc["CRE_total"].slope, sc["CRE_total"].stderr) + " & " + pm(cc["CRE_total"].slope, cc["CRE_total"].stderr) + r" \\")
 
 print(r"\hline")
 
-print(f"Longwave cloud feedback & {snow_cre['fits']['CRE_LW'].slope:.3f} & {co2_cre['fits']['CRE_LW'].slope:.3f} \\\\")
-print(f"Shortwave cloud feedback & {snow_cre['fits']['CRE_SW'].slope:.3f} & {co2_cre['fits']['CRE_SW'].slope:.3f} \\\\")
-print(f"Total cloud feedback & {snow_cre['fits']['CRE_total'].slope:.3f} & {co2_cre['fits']['CRE_total'].slope:.3f} \\\\")
+print(r"\textbf{Total planetary feedback} & \textbf{" + pm(snow["lambda_total"], snow["err_total"]) + r"} & \textbf{" + pm(co2["lambda_total"], co2["err_total"]) + r"} \\")
 
 print(r"\hline")
 print(r"\end{tabular}")
-print(r"\begin{flushleft}")
-print(r"\footnotesize All feedback parameters are given in W m$^{-2}$ K$^{-1}$.")
-print(r"\end{flushleft}")
 print(r"\end{table}")
-
 
 # ============================================================
 # CLOSE DATASETS

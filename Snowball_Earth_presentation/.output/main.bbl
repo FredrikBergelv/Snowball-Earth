@@ -1,13 +1,63 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+\bibitem[Arrhenius(1896)]{Arrhenius1896}
+Svante Arrhenius.
+\newblock \emph{{\"Uber den Einfluss des atmosph\"arischen Kohlens\"aure-gehalts auf die Temperatur der Erdoberfl\"ache}}.
+\newblock {Bihang till Kongl. Svenska Vetenskaps-Akademiens Handlingar, K. Svenska Vetenskaps-Akademien, Stockholm}. Stockholm, 1896.
+
+\bibitem[Fourier(1824)]{Fourier1824}
+Joseph Jean-Baptiste Fourier.
+\newblock {Remarques g\'en\'erales sur les temp\'eratures du globe terrestre et des espaces plan\'etaires}.
+\newblock \emph{Annales de chimie et de physique}, pages 136--167, 1824.
+
 \bibitem[Frost(1920)]{Frost1920}
 Robert Frost.
 \newblock Fire and {{Ice}}.
 \newblock \emph{Harper's Magazine}, page~67, December 1920.
+
+\bibitem[Harland(1964)]{Harland1964}
+W.~B. Harland.
+\newblock Critical evidence for a great infra-{{Cambrian}} glaciation.
+\newblock \emph{Geologische Rundschau}, 54\penalty0 (1):\penalty0 45--61, May 1964.
+\newblock ISSN 1432-1149.
+\newblock \doi{10.1007/BF01821169}.
+
+\bibitem[Kirschvink(1992)]{Kirschvink1992}
+Joseph Kirschvink.
+\newblock Late {{Proterozoic}} low-latitude global glaciation: The {{Snowball Earth}}.
+\newblock In \emph{The {{Proterozoic Biosphere}}: {{A Multidisciplinary Study}}}. Cambridge University Press, 1992.
+
+\bibitem[Renoult et~al.(2026)Renoult, Sagoo, H{\"o}rner, and Mauritsen]{Renoult2026}
+Martin Renoult, Navjit Sagoo, Johannes H{\"o}rner, and Thorsten Mauritsen.
+\newblock Snowball {{Earth}} transitions from {{Last Glacial Maximum}} conditions provide an independent upper limit on {{Earth}}'s climate sensitivity.
+\newblock \emph{Earth System Dynamics}, 17\penalty0 (2):\penalty0 303--318, March 2026.
+\newblock ISSN 2190-4987.
+\newblock \doi{10.5194/esd-17-303-2026}.
+
+\bibitem[Voigt and Abbot(2012)]{Voigt2012}
+A.~Voigt and D.~S. Abbot.
+\newblock Sea-ice dynamics strongly promote {{Snowball Earth}} initiation and destabilize tropical sea-ice margins.
+\newblock \emph{Climate of the Past}, 8\penalty0 (6):\penalty0 2079--2092, December 2012.
+\newblock ISSN 1814-9324.
+\newblock \doi{10.5194/cp-8-2079-2012}.
+
+\bibitem[Voigt et~al.(2011)Voigt, Abbot, Pierrehumbert, and Marotzke]{Voigt2011}
+A.~Voigt, D.~S. Abbot, R.~T. Pierrehumbert, and J.~Marotzke.
+\newblock Initiation of a {{Marinoan Snowball Earth}} in a state-of-the-art atmosphere-ocean general circulation model.
+\newblock \emph{Climate of the Past}, 7\penalty0 (1):\penalty0 249--263, March 2011.
+\newblock ISSN 1814-9324.
+\newblock \doi{10.5194/cp-7-249-2011}.
+
+\bibitem[Voigt and Marotzke(2010)]{Voigt2010}
+Aiko Voigt and Jochem Marotzke.
+\newblock The transition from the present-day climate to a modern {{Snowball Earth}}.
+\newblock \emph{Climate Dynamics}, 35\penalty0 (5):\penalty0 887--905, October 2010.
+\newblock ISSN 1432-0894.
+\newblock \doi{10.1007/s00382-009-0633-5}.
 
 \end{thebibliography}

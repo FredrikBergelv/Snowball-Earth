@@ -1,66 +1,61 @@
 \section{Results and Analysis}
-The different simulations explained in \autoref{sec:runs} are shown in \autoref{fig:runs}. Only the simulation with Snowball initial state in MPIOM, ECHAM and JSBACH resulted in a simulation that did not crash. The other simulations crashed due to segmentation fault during convection calculations. However since all simulations used the \texttt{calc\_icecutoff} parameter, the non-crashing simulation contains an artificial energy source as the ice is artifically melted. The time and global mean energy input caused by this artificial removal of ice was calculated to \SI{1.94}{\watt\per\meter\squared} for the entire simulation. This implies that the systems cannot not reach a zero net imbalance, but will converge to \SI{-1.94}{\watt\per\meter\squared}. 
+The different simulations explained in \autoref{sec:runs} are shown in \autoref{fig:runs}. Only the simulation with Snowball initial state in MPIOM, ECHAM and JSBACH with snow resulted in a simulation that did not crash. The other simulations crashed due to segmentation fault during convection calculations. Furthermore, the crashed simulations showed different levels of climate instability as seen in \autoref{fig:runs}. Since all simulations used the \texttt{calc\_icecutoff} parameter, the non-crashing simulation contains an artificial energy source as the ice is artificially melted. The time and global mean energy input caused by this artificial removal of ice was calculated to \SI{1.94}{\watt\per\meter\squared} for the entire simulation. This implies that the systems cannot not reach a zero net imbalance, but will converge to an imbalance of \SI{-1.94}{\watt\per\meter\squared}. 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.49\textwidth]{../plots/compare_runs_CLEAR.png}
-    \caption{A time series of the Snowball Earth runs with different initial conditions. The runs which crashed are marked in the figure.} 
+    \includegraphics[width=0.49\textwidth]{../plots/gregory_runs_CLEAR.png}
+    \caption{A Gregory plot of the four Snowball Earth runs with different initial conditions. The runs which crashed are marked in the figure.} 
     \label{fig:runs}
 \end{figure}
 
-In order to verify that the simulation resulted in a stable system a Gregory plot performed, as seen in \autoref{fig:greory}. There one can observe a  negative slope of the Snowball Earth simulation, showcasing a stable simulation. Comparing the Snowball Earth simulation with the transitional Snowball states from \citet{Renoult2023} shows a continuation of the graph. This shows that if the Earth were to cool substantially due to lower CO$_2$ concentrations, but then had the CO$_2$ levels return to normal, the Earth would still tip into a stable Snowball state. This is an interesting observation, showcasing a very possible Earth bifurcation point. 
+In order to verify that the simulation resulted in a stably converging state a linear fit of the Gregory plot was performed, as seen in \autoref{fig:greory}. There one can observe a negative slope of the Snowball Earth simulation, showcasing a restoring radiative response to perturbation. Comparing the Snowball Earth simulation with the transitional Snowball simulations from \citet{Renoult2023} indicates a continuation of the temperature curve. This suggests that if the Earth were to cool substantially due to lower CO$_2$ concentrations, but then had the CO$_2$ levels return to normal, the Earth would still tip into a stable Snowball state. This is an interesting observation, showcasing a very possible Earth bifurcation point. 
 
 \begin{figure}[H]
     \hspace*{0.15\textwidth}
     \includegraphics[width=0.86\textwidth]{../plots/gregory_renoult_CLEAR.png}
-    \caption{A Gregory plot of the Snowball Earth simulation, with initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. This is shown together with abrupt $2\times\text{CO}_2$ and abrupt lower-CO$_2$ simulations from \citet{Renoult2023}.}
+    \caption{A Gregory plot of the Snowball Earth simulation, with initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM and JSBACH,  and 95\%  snow coverage of all land tiles in JSBACH. This is shown together with abrupt $2\times\text{CO}_2$ and abrupt lower-CO$_2$ simulations from \citet{Renoult2023}.}
     \label{fig:greory}
 \end{figure}
-
-This stabaly convering Snowball state can be observed in \autoref{fig:maps}. 
+\newpage
+This stably converging snowball state is shown spatially in \autoref{fig:maps}. There one can observe several characteristics of the Snowball Earth. Full oceanic ice cover and deep glaciers indicate high albedo, low surface temperatures indicate less outgoing long-wave radiation, and a reduction in cloud water path indicate a likely change in the CRE. Notable is also that the equator is fully ice covered, implying that this is a had Snowball state. 
 
 \begin{figure}[H]
     \includegraphics[width=0.98\textwidth]{../plots/snowball_subfig_maps.png}
-    \caption{Maps showing the Snowball Earth simulation, with initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. The maps display the last simulation year. Sea ice, surface temperature, snow depth, and cloud path show a icy, cold, snowy but dry Earth.} 
+    \caption{Maps showing the Snowball Earth simulation, with initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM and JSBACH,  and 95\%  snow coverage of all land tiles in JSBACH. The maps display the last simulation year. Sea ice, surface temperature, snow depth, and cloud path show a icy, cold, snowy but dry Earth.} 
     \label{fig:maps}
 \end{figure} 
 
-
+Referring to \autoref{eq:lambda}, the surface albedo feedback and the effective emissivity was investigated as in \autoref{fig:feedback}. There one can observe much higher surface albedo for the Snowball state, as seen in \autoref{fig:feedback}a, and much higher effective emissivity \autoref{fig:feedback}b. A big part of the increase in effective emissivity can be explained by the lower surface temperature, but this does not account for the full difference. The higher effective emissivity could further be explained by the large reduction in atmospheric water, as indicated by \autoref{fig:feedback}b, resulting in a weaker Greenhouse effect and a closer proximity between the surface temperature and the emission temperature for the Snowball Earth. 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{../plots/radiative_feedback_comparison_CLEAR.png}
-    \caption{The change of the surface albedo and planetary emissivity with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiment. The Snowball Earth simulation, used initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. The feedback parameters are calculated as the slope of the linear regression lines.}
+    \caption{The change of the surface albedo and effective emissivity with respect to the surface temperature for the Snowball Earth and abrupt $2\times$CO$_2$ experiment. The Snowball Earth simulation, used initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM and JSBACH,  and 95\%  snow coverage of all land tiles in JSBACH. The feedback parameters are calculated as the slope of the linear regression lines.}
     \label{fig:feedback}
 \end{figure} 
+
+The CRE as described in \autoref{eq:CRE}--\ref{eq:CRE_sw} can be observed for he two experiments in \autoref{fig:CRE}. Interestingly, the CRE values a much larger in magnitude for the Snowball state compared to the abrupt $2\times$CO$_2$ state. This suggest that although there has been a widespread reduction in water vapour, the cloud short-wave and long-wave response is still important. Another interesting observation is that the total CRE for the snowball state displays a net positive feedback as the long-wave CRE dominates, whilst the opposite is true for the abrupt $2\times$CO$_2$ state where the net feedback is negative, due to large short-wave CRE feedback. However one must remember that the CRE feedback is a very state-dependent feedback, as the same cloud will contribute differently if the surface beneath is warm or cold. One should thus be careful with a to detailed analysis of \autoref{fig:CRE} alone. 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.86\textwidth]{../plots/gregory_CRE_comparison_CLEAR.png}
-    \caption{The change in the longwave and shortwave cloud radiative effect (CRE) with respect to the surface temperature for the Snowball Earth and abrupt CO$_2$ experiment. The Snowball Earth simulation, used initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM, and 95\%  snow coverage of all land tiles in JSBACH. The feedback parameters are calculated as the slope of the linear regression lines.} 
+    \caption{The change in the long-wave and short-wave cloud radiative effect (CRE) with respect to the surface temperature for the Snowball Earth and abrupt $2\times$CO$_2$ experiment. The Snowball Earth simulation, used initial conditions of an oceanic potential temperature of \SI{-1.5}{\degreeCelsius} in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in MPIOM, \SI{5}{\meter} of sea ice covering all tiles in ECHAM and JSBACH,  and 95\%  snow coverage of all land tiles in JSBACH. The feedback parameters are calculated as the slope of the linear regression lines.} 
     \label{fig:CRE}
 \end{figure}
 
-In \autoref{tab:radiative_feedbacks_CRE} the feedback parameters for the Snowball Earth and abrupt CO$_2$ experiments are displayed. 
-
-The surface albedo feedback is feedback that has the largest absolute difference between the two experiments, with a value of \SI{0.860(0.008)}{\watt\per\meter\squared\kelvin} for the Snowball Earth experiment and \SI{2.077(0.182)}{\watt\per
-\meter\squared\kelvin} for the abrupt CO$_2$ experiment. The surface albedo feedback is the largest positive feedback for the abrupt CO$_2$ experiment. Therefore, a reduction of the surface albedo feedback makes a Snowball Earth state more stable, as the positive feedback is reduced. The planetary albedo feedback is very similar for the surface albedo for the snowball Earth experiment, while a larger difference is seen for the abrupt CO$_2$ experiment. The reason for the cloud albedo (CRE$_{SW}$) and surface albedo feedback not adding up to the planetary albedo feedback is due to the cloud feedback being very sensitive to the surface below, as a white surface underneath the cloud would imply minimal planetary albedo change as the cloud disappears. 
-\textbf{SURFACE ALBEDO MUCH LOWER }
-
-The short wave CRE is a negative feedback for both experiments, as an increase in surface temperature results in a increase in high albedo clouds, which cool the planet. However, this effect is much stronger for the abrupt CO$_2$ experiment compared to the Snowball Earth experiment. This could be due to the fact that the Snowball Earth experiment has a very high surface albedo, which would reduce the effect of clouds on the planetary albedo. The long wave CRE is very similar for both experiments with a positive feedback, as an increase in surface temperature results in an increase in clouds, which traps more long wave radiation causing warming. Notable is that the total CRE is a positive feedback for the Snowball Earth experiment, while it is a negative feedback for the abrupt CO$_2$ experiment, which is due to the strong negative short wave CRE for the abrupt CO$_2$ experiment.
-\textbf{LW CRE UNCHANGED; BUT SW CRE LESS STABLE FOR SNOWBALL EARTH (CLOUD OVER ICE)}
+In \autoref{tab:radiative_feedbacks_CRE} a summery of the feedback parameters for the Snowball Earth and abrupt $2\times$CO$_2$ experiments are displayed. As expected from \autoref{eq:lambda}, the Planck feedback is less negative for the snowball Earth, being around \SI{1}{\watt\per\meter\squared\kelvin} higher. The emissivity feedback is on the other hand less positive for the Snowball Earth compared to the abrupt $2\times$CO$_2$ state. The large difference in emissivity feedback, together with the relatively high emissivity of the Snowball state, indicate that perturbations on the Snowball state has a weaker Greenhouse response then the abrupt $2\times$CO$_2$ state. This could be understood from the Clausius--Clapeyron relation stating that for every degree of warming the water content increases with roughly 7\%. Since this is an exponential change, it is the Greenhouse effect from water vapour will have larger influence for higher temperatures, yielding a larger positive feedback. I.e. the water vapour feedback is a state dependant feedback, with warmer temperatures yielding a larger response. 
 
 
 \begin{table}[H]
 \centering
-\caption{Radiative and cloud feedback parameters for the Snowball Earth and abrupt CO$_2$ experiments.}
+\caption{Radiative and cloud feedback parameters for the Snowball Earth and abrupt $2\times$CO$_2$ experiments.}
 \label{tab:radiative_feedbacks_CRE}
 \begin{tabular}{lcc}
 \hline
 \textbf{Feedback parameter} [\si{\watt\per\meter\squared\per\kelvin}] & \textbf{Snowball} & \textbf{Abrupt $2\times\text{CO}_2$} \\
 \hline
 Planetary albedo feedback & \num{0.809} $\pm$ \num{0.005} & \num{-0.044} $\pm$ \num{0.231} \\
-Surface albedo feedback & \num{0.860} $\pm$ \num{0.008} & \num{2.077} $\pm$ \num{0.182} \\
+Surface albedo feedback & \num{0.632} $\pm$ \num{0.011} & \num{1.001} $\pm$ \num{0.089} \\
 Emissivity feedback & \num{0.893} $\pm$ \num{0.004} & \num{1.867} $\pm$ \num{0.114} \\
 Planck feedback & \num{-2.286} & \num{-3.279} \\
 LW CRE & \num{0.334} $\pm$ \num{0.004} & \num{0.381} $\pm$ \num{0.084} \\
@@ -71,3 +66,9 @@ Total CRE & \num{0.156} $\pm$ \num{0.004} & \num{-0.468} $\pm$ \num{0.248} \\
 \hline
 \end{tabular}
 \end{table}
+
+
+The surface albedo feedback is feedback that has the largest absolute difference between the two experiments, with a value of \SI{0.632(0.011)}{\watt\per\meter\squared\kelvin} for the Snowball Earth experiment and \SI{1.001(0.089)}{\watt\per
+\meter\squared\kelvin} for the abrupt $2\times$CO$_2$ experiment. The surface albedo feedback is thus a  large positive feedback for the abrupt $2\times$CO$_2$ experiment. Therefore, a reduction of the surface albedo feedback makes a Snowball Earth state more stable, as the positive feedback is reduced. The planetary albedo feedback is very similar for the surface albedo for the snowball Earth experiment, while a larger difference is seen for the abrupt $2\times$CO$_2$ experiment. The reason for the cloud albedo (CRE$_{SW}$) and surface albedo feedback not adding up to the planetary albedo feedback could be due to the cloud feedback being very sensitive to the surface albedo below, as a white surface underneath the cloud would imply minimal planetary albedo change as the cloud disappears. 
+
+The short wave CRE is a negative feedback for both experiments, indicating an increase in surface temperature results in a increase in high albedo clouds, which cool the planet. However, this effect is much stronger for the abrupt $2\times$CO$_2$ experiment compared to the Snowball Earth experiment. This could be due to the fact that the Snowball Earth experiment has a very high surface albedo, which would reduce the effect of clouds on the planetary albedo. The long wave CRE is very similar for both experiments with a positive feedback, as an increase in surface temperature results in an increase in clouds, which traps more long wave radiation causing warming. Notable is that the total CRE is a positive feedback for the Snowball Earth experiment, while it is a negative feedback for the abrupt $2\times$CO$_2$ experiment, which is due to the strong negative short wave CRE for the abrupt $2\times$CO$_2$ experiment.

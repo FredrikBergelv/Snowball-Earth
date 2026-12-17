@@ -1,36 +1,36 @@
 \section{Introduction}
-The term Snowball Earth was coined by \citet{Kirschvink1992}
+Already in \citeyear{Fourier1824} \citeauthor*{Fourier1824} described that the large difference between the Earths surface temperature and incoming solar radiation had to be explained with what we now label as the Greenhouse effect. Later in \citeyear{Arrhenius1896} \citeauthor*{Arrhenius1896} explained that carbon dioxide is an important part of the Greenhouse effect, with increasing levels warming the Earth surface temperature, and decreasing carbon levels cooling Earths surface. Meanwhile, years later in \citeyear{Harland1964} the geologist \citeauthor*{Harland1964} argued that the Earth had ice cover in the tropics in the pre-Cambrian, suggesting that the surface temperature once had been way cooler. 
 
-According to \citet{Renoult2026} the snowball Earth occurs using a MPI-ESM 1.2.01p7 model when the global mean temperature is negative, with ocean sea ice advancing into the subtropical region.   
+Following this evidence, the term Snowball Earth was coined by \citeauthor{Kirschvink1992} in \citeyear{Kirschvink1992}, describing a possible historical Earth state with full oceanic sea ice cover. \citeauthor{Kirschvink1992} argued that the state could be persist over a long time due to the reduction of surface albedo feedback for a fully ice covered Earth. More modern studies such as \citet{Renoult2026,Voigt2012,Voigt2011,Voigt2010} have in different ways used Earth system models (ESM) to show how the Earth can transition into a Snowball state. However no of the mentioned articles could provide a hard Snowball, but rather a Slushy Earth (as first described by \citet{Cowen2013}), with open water in the tropics. The mentioned articles also describe a transitional state towards Slushy Earth, with lower CO$_2$ levels \citep{Renoult2023} or a lower solar constant \citep{Renoult2026,Voigt2012,Voigt2011,Voigt2010}.  
 
-\citet{Fourier1824}
-
-The research question can thus be summarized as 
+It is therefore of interest to evaluate if a hard Snowball state would persist, and with a normal solar constant and CO$_2$ levels. This would help to answer if the Earth is a bistable planet, that would be stable for a hard Snowball Earth. The research questions for this project can thus be summarized as 
 \begin{enumerate}
-    \item Can a stable Snowball Earth state with normal CO$_2$ levels be achieved under the right initial conditions?
-    \item what are the positive feedback mechanisms reinforce this state?
+    \item Can a stable hard Snowball Earth state with normal solar constant and CO$_2$ levels be achieved for the MPI-ESM 1.2.01p7 model under the right initial conditions?
+    \item How do radiative feedback mechanisms contribute to the stability of this state?
 \end{enumerate}
 
-\section{Background}
-A simple model of the Earth's energy balance can be expressed as
+\subsection{Background}
+A simple analytical model of the Earth's energy balance can be expressed as
 \begin{equation}
     N = \frac{S_0}{4}(1-\alpha) - \epsilon\sigma T_s^4,
 \end{equation}
-where $N$ is the net radiation imbalance at the top of the atmosphere, $S_0$ is the solar constant, $\alpha$ is the planetary albedo, $\epsilon$ is the effective emissivity of the Earth, $\sigma$ is the Stefan-Boltzmann constant, and $T_s$ is Earths surface temperature \citep{Hartmann2016}. One can evaluate the stability of the climate system by calculating change in the net radiation imbalance with respect to surface temperature as 
+where $N$ is the net radiation imbalance at the top of the atmosphere, $S_0$ is the solar constant, $\alpha$ is the planetary albedo, $\epsilon$ is the effective emissivity of the Earth, $\sigma$ is the Stefan-Boltzmann constant, and $T_s$ is Earths surface temperature \citep{Hartmann2016}. One can evaluate the stability of the climate system by calculating change in the net radiation imbalance with respect to a surface temperature change as 
 \begin{equation}
     \lambda =\frac{\mathrm{d}N}{\mathrm{d}T_s}= -\frac{S_0}{4}\frac{\mathrm{d}\alpha}{\mathrm{d}T_s} -\sigma T_s^4\frac{\mathrm{d}\epsilon}{\mathrm{d}T_s} -4\epsilon\sigma T_s^3.\
     \label{eq:lambda}
 \end{equation}
-Above the first term represents the feedback in the planetary albedo, the second term represents the feedback in the effective emissivity of Earth, and the third term represents the Planck feedback. A negative $\lambda$ indicates a restoring negative feedback, while a positive $\lambda$ indicates a destabilizing positive feedback. 
+Above the first term represents the feedback in the planetary albedo, dominated by the surface albedo, the second term represents the feedback in the effective emissivity of Earth, and the third term represents the Planck feedback as
+\begin{equation}
+    \lambda_\text{total}=\lambda_\text{albedo}+\lambda_\text{emissivity}+\lambda_\text{Planck}.
+\end{equation}
+A negative $\lambda$ indicates a restoring negative feedback, while a positive $\lambda$ indicates a destabilizing positive feedback. \autoref{eq:lambda} can therefore be used to obtain a first order estimate of the stability of the climate system, and to identify the different feedback parameters. This can be done by using a Gregory plot \citep{Gregory2004}, where the net radiation imbalance, or the relevant quantity in \autoref{eq:lambda}, is plotted against the surface temperature to obtain the feedback parameter $\lambda$. 
 
-\autoref{eq:lambda} can therefore be used to obtain a first order estimate of the stability of the climate system, and to identify the different feedback parameters. This can be done by using a Gregory plot \citep{Gregory2004}, where the net radiation imbalance, or the relevant quantity in \autoref{eq:lambda}, is plotted against the surface temperature to obtain the feedback parameter $\lambda$. 
-
-Clouds constitute another important feedback that influences Earth's energy balance by affecting both the incoming shortwave radiation and outgoing longwave radiation. The contribution from clouds is quantified by the cloud radiative effect (CRE) 
+Clouds constitute another important feedback that influences Earth's energy balance by affecting both the incoming short-wave radiation and outgoing long-wave radiation. The contribution from clouds is quantified by the cloud radiative effect (CRE) 
 \begin{equation}
     N =  \mathrm{CRE} + N_{\text{clear sky}}.
     \label{eq:CRE}
 \end{equation}
-The CRE can in turn be separated into longwave and shortwave components as
+The CRE can in turn be separated into long-wave and short-wave components as
 \begin{equation}
     \mathrm{CRE}_{\mathrm{LW}} = \mathrm{TRAD}_0 - \mathrm{TRAF}_0,
     \label{eq:CRE_lw}
@@ -40,7 +40,7 @@ and
     \mathrm{CRE}_{\mathrm{SW}} = \mathrm{SRA}_0 - \mathrm{SRAF}_0,
     \label{eq:CRE_sw}
 \end{equation}
-where $\mathrm{TRAD}_0$ and $\mathrm{SRA}_0$ are the top of the atmosphere longwave and shortwave radiation respectively, and $\mathrm{TRAF}_0$ and $\mathrm{SRAF}_0$ are the corresponding clear sky top of the atmosphere radiation. The $\mathrm{CRE}_{\mathrm{LW}}$ can be interpreted as the greenhouse effect from clouds, while $\mathrm{CRE}_{\mathrm{SW}}$ can be interpreted as the albedo effect from clouds.
+where $\mathrm{TRAD}_0$ and $\mathrm{SRA}_0$ are the top of the atmosphere long-wave and short-wave radiation respectively, and $\mathrm{TRAF}_0$ and $\mathrm{SRAF}_0$ are the corresponding clear sky top of the atmosphere radiation. The $\mathrm{CRE}_{\mathrm{LW}}$ can be interpreted as the Greenhouse effect from clouds, while $\mathrm{CRE}_{\mathrm{SW}}$ can be interpreted as the albedo effect from clouds. One must note that the CRE is very state dependent, where the same cloud yields different CRE depending on the surface temperature.  
 
 
 

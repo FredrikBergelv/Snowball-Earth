@@ -22,7 +22,7 @@ images = [
     "snowball_all_sea_ice.png",
     "snowball_all_temperature.png",
     "snowball_all_snow.png",
-    "snowball_all_cloud_water.png"
+    "snowball_all_cloud.png"
 ]
 
 # Figure settings
@@ -38,7 +38,7 @@ label_fontweight = "bold"
 
 # Position of labels within each image
 label_x = 0.023
-label_y = 0.96+0.03
+label_y = 0.92
 
 
 # --------------------------------------------------

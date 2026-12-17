@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  15 DEC 2026 11:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  17 DEC 2026 17:14
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -762,82 +762,222 @@ File: translations-basic-dictionary-english.trsl (english translation file `tran
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 10.
  (.output/main.nav)
-<Figures/logo_MISU_EN.pdf, id=29, 590.76207pt x 629.01883pt>
+<Figures/logo_MISU_EN.pdf, id=37, 590.76207pt x 629.01883pt>
 File: Figures/logo_MISU_EN.pdf Graphic file (type pdf)
 <use Figures/logo_MISU_EN.pdf>
 Package pdftex.def Info: Figures/logo_MISU_EN.pdf  used on input line 14.
 (pdftex.def)             Requested size: 56.90463pt x 60.58284pt.
  [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./Figures/logo_MISU_EN.pdf>] (./slides.tex [2
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./Figures/logo_MISU_EN.pdf>] (./slides.tex
+LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 39.
+ (/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
+File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
+)
+<Figures/Robert_Frost.jpg, id=86, 501.875pt x 653.44125pt>
+File: Figures/Robert_Frost.jpg Graphic file (type jpg)
+<use Figures/Robert_Frost.jpg>
+Package pdftex.def Info: Figures/Robert_Frost.jpg  used on input line 39.
+(pdftex.def)             Requested size: 115.23367pt x 150.02908pt.
 
-]
-<../plots/compare_runs_CLEAR.png, id=110, 501.072pt x 355.5684pt>
-File: ../plots/compare_runs_CLEAR.png Graphic file (type png)
-<use ../plots/compare_runs_CLEAR.png>
-Package pdftex.def Info: ../plots/compare_runs_CLEAR.png  used on input line 17.
-(pdftex.def)             Requested size: 148.59055pt x 105.43974pt.
- [3
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
 
- <../plots/compare_runs_CLEAR.png>]
-<../plots/gregory_renoult_CLEAR.png, id=145, 853.2678pt x 353.4003pt>
-File: ../plots/gregory_renoult_CLEAR.png Graphic file (type png)
-<use ../plots/gregory_renoult_CLEAR.png>
-Package pdftex.def Info: ../plots/gregory_renoult_CLEAR.png  used on input line 27.
-(pdftex.def)             Requested size: 260.78883pt x 108.01071pt.
+[2
 
-Overfull \hbox (5.08629pt too wide) in paragraph at lines 27--27
- |  [] 
+ <./Figures/Robert_Frost.jpg>]
+<../plots/snowball_globe.png, id=136, 1445.4pt x 1445.4pt>
+File: ../plots/snowball_globe.png Graphic file (type png)
+<use ../plots/snowball_globe.png>
+Package pdftex.def Info: ../plots/snowball_globe.png  used on input line 65.
+(pdftex.def)             Requested size: 145.55516pt x 145.54094pt.
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[3
+
+ <../plots/snowball_globe.png>]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
  []
 
 [4
 
- <../plots/gregory_renoult_CLEAR.png>]
-<../plots/snowball_subfig_maps.png, id=178, 693.792pt x 364.7226pt>
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[5
+
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[6
+
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[7
+
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[8
+
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[9
+
+]
+<../plots/gregory_runs_CLEAR.png, id=382, 497.4585pt x 353.4003pt>
+File: ../plots/gregory_runs_CLEAR.png Graphic file (type png)
+<use ../plots/gregory_runs_CLEAR.png>
+Package pdftex.def Info: ../plots/gregory_runs_CLEAR.png  used on input line 282.
+(pdftex.def)             Requested size: 288.07956pt x 204.65953pt.
+
+Overfull \vbox (1.82712pt too high) detected at line 282
+ []
+
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[10
+
+ <../plots/gregory_runs_CLEAR.png>]
+<../plots/snowball_subfig_maps.png, id=417, 693.792pt x 357.9774pt>
 File: ../plots/snowball_subfig_maps.png Graphic file (type png)
 <use ../plots/snowball_subfig_maps.png>
-Package pdftex.def Info: ../plots/snowball_subfig_maps.png  used on input line 37.
-(pdftex.def)             Requested size: 297.17647pt x 156.22104pt.
- [5
+Package pdftex.def Info: ../plots/snowball_subfig_maps.png  used on input line 298.
+(pdftex.def)             Requested size: 297.17647pt x 153.33188pt.
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[11
 
  <../plots/snowball_subfig_maps.png>]
-<../plots/radiative_feedback_comparison_CLEAR.png, id=211, 862.422pt x 353.4003pt>
+<../plots/gregory_renoult_CLEAR.png, id=451, 853.2678pt x 353.4003pt>
+File: ../plots/gregory_renoult_CLEAR.png Graphic file (type png)
+<use ../plots/gregory_renoult_CLEAR.png>
+Package pdftex.def Info: ../plots/gregory_renoult_CLEAR.png  used on input line 317.
+(pdftex.def)             Requested size: 288.07956pt x 119.31328pt.
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[12
+
+ <../plots/gregory_renoult_CLEAR.png>]
+<../plots/radiative_feedback_comparison_CLEAR.png, id=487, 862.422pt x 354.123pt>
 File: ../plots/radiative_feedback_comparison_CLEAR.png Graphic file (type png)
 <use ../plots/radiative_feedback_comparison_CLEAR.png>
-Package pdftex.def Info: ../plots/radiative_feedback_comparison_CLEAR.png  used on input line 46.
-(pdftex.def)             Requested size: 260.78883pt x 106.86212pt.
- [6
+Package pdftex.def Info: ../plots/radiative_feedback_comparison_CLEAR.png  used on input line 335.
+(pdftex.def)             Requested size: 278.98265pt x 114.55365pt.
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[13
 
  <../plots/radiative_feedback_comparison_CLEAR.png>]
-<../plots/gregory_CRE_comparison_CLEAR.png, id=244, 859.2903pt x 353.4003pt>
+<../plots/gregory_CRE_comparison_CLEAR.png, id=522, 859.2903pt x 354.123pt>
 File: ../plots/gregory_CRE_comparison_CLEAR.png Graphic file (type png)
 <use ../plots/gregory_CRE_comparison_CLEAR.png>
-Package pdftex.def Info: ../plots/gregory_CRE_comparison_CLEAR.png  used on input line 55.
-(pdftex.def)             Requested size: 260.78883pt x 107.25037pt.
- [7
+Package pdftex.def Info: ../plots/gregory_CRE_comparison_CLEAR.png  used on input line 353.
+(pdftex.def)             Requested size: 278.98265pt x 114.96973pt.
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[14
 
  <../plots/gregory_CRE_comparison_CLEAR.png>]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 81.
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 81.
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 81.
- (/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
-File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
-) [8
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <9> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 412.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 412.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 412.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 412.
 
-] [9
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[15
+
+]
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10.95> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 445.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 445.
+
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[16
+
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[17
+
+]
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[18
+
+]
+File: ../plots/snowball_globe.png Graphic file (type png)
+<use ../plots/snowball_globe.png>
+Package pdftex.def Info: ../plots/snowball_globe.png  used on input line 536.
+(pdftex.def)             Requested size: 227.43196pt x 227.43115pt.
+ [19
 
 ]) (.output/main.bbl
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\translate ' on input line 1.
 
-) [10
+)
+Overfull \hbox (1.61142pt too wide) has occurred while \output is active
+ []\OT1/cmss/m/n/5 Methodology  
+ []
+
+[20
 
 ]
 \tf@nav=\write6
@@ -855,21 +995,21 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: A9D2E54EB389BBA7DCDAD9333DC265AB;367.
+(rerunfilecheck)             Checksum: 6479F11A209FC205BD4CF26C2388BA35;558.
  ) 
 Here is how much of TeX's memory you used:
- 25947 strings out of 474222
- 544508 string characters out of 5748732
- 1937975 words of memory out of 5000000
- 47668 multiletter control sequences out of 15000+600000
- 568698 words of font info for 73 fonts, out of 8000000 for 9000
+ 26132 strings out of 474222
+ 547949 string characters out of 5748732
+ 1941975 words of memory out of 5000000
+ 47819 multiletter control sequences out of 15000+600000
+ 579252 words of font info for 111 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,15n,123p,572b,1005s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb>
-Output written on .output/main.pdf (10 pages, 2412433 bytes).
+ 128i,15n,123p,572b,1008s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
+Output written on .output/main.pdf (20 pages, 3498217 bytes).
 PDF statistics:
- 428 PDF objects out of 1000 (max. 8388607)
- 372 compressed objects within 4 object streams
- 32 named destinations out of 1000 (max. 500000)
- 105 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 855 PDF objects out of 1000 (max. 8388607)
+ 758 compressed objects within 8 object streams
+ 56 named destinations out of 1000 (max. 500000)
+ 131 words of extra memory for PDF output out of 10000 (max. 10000000)
 

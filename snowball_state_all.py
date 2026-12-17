@@ -250,19 +250,26 @@ else:
 
 
 # --------------------------------------------------
-# 4. Final-year cloud-cover map
+# 4. Final-year cloud map
 # --------------------------------------------------
+
+ctrl_mean = float(np.round(total_cloud_water_ctrl.mean(),2))
+
+from matplotlib.colors import LinearSegmentedColormap
+
+brbg = plt.get_cmap("BrBG")
+white_to_brown = LinearSegmentedColormap.from_list("white_to_brown", brbg(np.linspace(0, 0.5, 256)))
 
 fig, ax = plt.subplots(figsize=(8, 5),subplot_kw={"projection": ccrs.Robinson()})
 
-im = dcloud.plot(
+im = total_cloud_water.plot(
     ax=ax,
     transform=ccrs.PlateCarree(),
-    cmap=cmo.cm.diff,
-    levels=cloud_levels,
+    cmap=white_to_brown,
+    add_colorbar=False,
     vmin=0,
-    vmax=1,
-    add_colorbar=False
+    vmax=ctrl_mean,
+    levels=19
     )
 
 ax.set_global()
@@ -273,9 +280,9 @@ ax.gridlines(crs=ccrs.PlateCarree(), draw_labels=False, linewidth=0.5, color="gr
 
 cbar = fig.colorbar(im, ax=ax, orientation="vertical", pad=0.06, shrink=0.75)
 
-cbar.set_label("Cloud cover change", fontsize=12)
+cbar.set_label("Water path [mm]", fontsize=12)
 
-ax.set_title(f"Mean change in total cloud cover after {simulation_years} years", fontsize=14)
+ax.set_title(f"Mean cloud water path after {simulation_years} years", fontsize=14)
 
 #ax.text(0.5, -0.1, "MPIOM pot. temp. & sea ice, ECHAM sea ice, JSBACH snow", transform=ax.transAxes, ha="center", fontsize=10)
 
@@ -422,76 +429,7 @@ if show_YN:
 else:
     plt.close(fig)
 
-# --------------------------------------------------
-# 7. Global mean temperature versus time
-# --------------------------------------------------
 
-fig, ax = plt.subplots(figsize=(7, 5))
-
-ax.axhline(0, color="black", linewidth=0.8, linestyle="--")
-
-ax.plot(time, global_temperature.values, color="C1", label=plotdata)
-
-ax.set_xlabel("Time [yr]", fontsize=12)
-ax.set_ylabel(r"Temperature [$^\circ$C]", fontsize=12)
-ax.set_title("Global mean surface temperature", fontsize=14)
-
-ax.grid(True, alpha=0.3, linestyle="--")
-ax.legend()
-
-ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-plt.tight_layout()
-
-savename = "snowball_all_global_temperature.png"
-plt.savefig(output_dir + savename, dpi=300, bbox_inches="tight")
-
-print("Saved", savename)
-
-if show_YN:
-    plt.show()
-else:
-    plt.close(fig)
-
-# --------------------------------------------------
-# 8. Gregory plot
-# --------------------------------------------------
-
-fig, ax = plt.subplots(figsize=(7, 5))
-
-ax.scatter(dT, dN, color="C2", label= "MPIOM -1.5$^\circ$C pot. temp. & 5m sea ice everywhere, \nECHAM 5m sea ice everywhere, JSBACH 95% snow cover")
-
-# Linear Gregory fit
-slope1, intercept1 = np.polyfit(dT, dN, 1)
-slope2, intercept2 = np.polyfit(dT[2:], dN[2:], 1)
-
-print("T_infty1 =", -    intercept1/slope1)
-print("T_infty2 =", -    intercept2/slope2)
-
-xfit = np.linspace(min(min(dT),-97), max(dT), 100)
-ax.plot(xfit, slope1 * xfit + intercept1, color="gray", linestyle="--", label="Linear fit (all points)")
-ax.plot(xfit, slope2 * xfit + intercept2, color="black", linestyle="--", label="Linear fit (neglecting first 3 points)")
-
-ax.set_xlabel(r"Global mean temperature change, [$^\circ$C]", fontsize=12)
-ax.set_ylabel(r"Imbalance change, [W m$^{-2}$]", fontsize=12)
-ax.set_title("Gregory plot", fontsize=14)
-
-ax.set_xlim(min(min(dT),-97)-1, 0)
-ax.set_ylim(min(dN)-1, 0)
-
-ax.grid(True, alpha=0.3, linestyle="--")
-ax.legend(fontsize=10)
-
-plt.tight_layout()
-
-savename = "snowball_all_gregory.png"
-plt.savefig(output_dir + savename, dpi=300, bbox_inches="tight")
-
-print("Saved", savename)
-
-if show_YN:
-    plt.show()
-else:
-    plt.close(fig)
 
 # --------------------------------------------------
 # Close datasets
