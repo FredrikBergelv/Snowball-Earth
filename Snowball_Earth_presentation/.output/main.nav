@@ -56,8 +56,27 @@
 \headcommand {\sectionentry {6}{\translate {References}}{20}{\translate {References}}{0}}
 \headcommand {\slideentry {6}{0}{0}{20/20}{}{0}}
 \headcommand {\beamer@framepages {20}{20}}
+\headcommand {\gdef \insertmainframenumber {20}}
+\headcommand {\partentry {\translate {Appendix}}{1}}
 \headcommand {\beamer@partpages {1}{20}}
-\headcommand {\beamer@subsectionpages {16}{20}}
 \headcommand {\beamer@sectionpages {16}{20}}
-\headcommand {\beamer@documentpages {20}}
-\headcommand {\gdef \inserttotalframenumber {20}}
+\headcommand {\beamer@subsectionpages {16}{20}}
+\headcommand {\beamer@appendixpages {21}}
+\headcommand {\beamer@sectionpages {21}{20}}
+\headcommand {\beamer@subsectionpages {21}{20}}
+\headcommand {\sectionentry {7}{Appendix}{21}{Appendix}{1}}
+\headcommand {\slideentry {7}{0}{1}{21/21}{}{1}}
+\headcommand {\beamer@framepages {21}{21}}
+\headcommand {\slideentry {7}{0}{2}{22/22}{}{1}}
+\headcommand {\beamer@framepages {22}{22}}
+\headcommand {\slideentry {7}{0}{3}{23/23}{}{1}}
+\headcommand {\beamer@framepages {23}{23}}
+\headcommand {\slideentry {7}{0}{4}{24/24}{}{1}}
+\headcommand {\beamer@framepages {24}{24}}
+\headcommand {\slideentry {7}{0}{5}{25/25}{}{1}}
+\headcommand {\beamer@framepages {25}{25}}
+\headcommand {\beamer@partpages {21}{25}}
+\headcommand {\beamer@subsectionpages {21}{25}}
+\headcommand {\beamer@sectionpages {21}{25}}
+\headcommand {\beamer@documentpages {25}}
+\headcommand {\gdef \inserttotalframenumber {25}}

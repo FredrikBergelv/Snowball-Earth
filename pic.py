@@ -32,8 +32,8 @@ albedo_from_fluxes = True      # True: -srads_up/(srads_down) from srads and sra
 albedo_var = "albedo"
 cloud_var = "aclcov"           # total cloud cover (0-1), set to None for no clouds
 
-image_size = 2000              # pixels (square image)
-globe_radius = 0.62            # globe radius as a fraction of half the image width
+image_size = 4000              # pixels (square image)
+globe_radius = 0.4#0.62            # globe radius as a fraction of half the image width
 view_lat = 20.0                # latitude of the point facing the camera
 view_lon = 0.0                 # longitude of the point facing the camera
 sun_lat = 10.0
@@ -249,8 +249,11 @@ background = background + (glow + glow2)[..., None] * atmos_color * glow_strengt
 
 edge = np.clip((1.0 - rho) / px + 0.5, 0, 1)
 
+shaded = np.nan_to_num(shaded, nan=0.0, posinf=0.0, neginf=0.0)
+background = np.nan_to_num(background, nan=0.0, posinf=0.0, neginf=0.0)
+
 img = edge[..., None] * shaded + (1 - edge[..., None]) * background
-img = np.clip(img, 0, 1)
+img = np.clip(np.nan_to_num(img, nan=0.0), 0, 1)
 
 plt.imsave(output_dir + savename, img)
 

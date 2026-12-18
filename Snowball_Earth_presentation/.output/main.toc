@@ -3,3 +3,4 @@
 \beamer@sectionintoc {3}{Methodology}{7}{0}{3}
 \beamer@sectionintoc {4}{Results}{10}{0}{4}
 \beamer@sectionintoc {5}{Conclusion}{16}{0}{5}
+\beamer@sectionintoc {7}{Appendix}{21}{1}{6}

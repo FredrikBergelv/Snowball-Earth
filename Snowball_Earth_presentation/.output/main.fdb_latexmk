@@ -1,25 +1,30 @@
 # Fdb version 4
-["bibtex .output/main"] 1797523841.87856 ".output/main.aux" ".output/main.bbl" ".output/main" 1797524065.22775 0
-  "./Snowball-Earth.bib" 1797514666.78508 22504 3c34d91c8ce5479e9611be8ab9a123f1 ""
-  ".output/main.aux" 1797524064.93836 5388 ff4096012d45ece8d35f65ebb0cf50ab "pdflatex"
+["bibtex .output/main"] 1797594310.23709 ".output/main.aux" ".output/main.bbl" ".output/main" 1797594599.23463 0
+  "./Snowball-Earth.bib" 1797592453.88757 22504 3c34d91c8ce5479e9611be8ab9a123f1 ""
+  ".output/main.aux" 1797594598.79903 6686 6d0ad83973e4a28457e49046733f7f22 "pdflatex"
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
   (generated)
   ".output/main.bbl"
   ".output/main.blg"
   (rewritten before read)
-["pdflatex"] 1797524061.85506 "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" ".output/main.pdf" "main" 1797524065.22793 0
+["pdflatex"] 1797594594.04875 "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" ".output/main.pdf" "main" 1797594599.23484 0
+  "../plots/amoc_comparison.png" 1796401602.76203 158328 d7bdba84ef8e662d5ae028992a0c80d0 ""
+  "../plots/atmospheric_energy_transport_components.png" 1796209772.51818 348938 a8688745ac98148417c461198d5ef4e3 ""
+  "../plots/atmospheric_streamfunctions.png" 1796203112.17791 186272 702348fbb76e82bbb27f5853873c9aa3 ""
+  "../plots/atmospheric_temperature.png" 1796573028.23994 720401 4a035d1ff2e47f2c019b48b1a3c5a3cd ""
   "../plots/gregory_CRE_comparison_CLEAR.png" 1797501905.2521 332831 00f558e2f016b04d6ecfe77510d44c1b ""
   "../plots/gregory_renoult_CLEAR.png" 1797340584.82664 504603 d487f68b05e293860972711960d14329 ""
   "../plots/gregory_runs_CLEAR.png" 1797519550.26165 250915 9e639ce4411ef294e0313e20d9e51ac5 ""
   "../plots/radiative_feedback_comparison_CLEAR.png" 1797501904.16209 306194 f23d36e2a4d317f5d8cce9e273c49517 ""
-  "../plots/snowball_globe.png" 1797524061.39434 746119 a31bfe3c4f984da4723be185afb6f04a ""
+  "../plots/snowball_all_albedo.png" 1797421059.07253 429325 b9c814329862e63832a3aea6ef1b8615 ""
+  "../plots/snowball_globe.png" 1797594593.43544 1272116 73ced1d7d4b7239592974cf5c32cf711 ""
   "../plots/snowball_subfig_maps.png" 1797421245.12326 1553762 e80cca56e20eb33aac6e5869ce9ff08c ""
-  ".output/main.aux" 1797524064.93836 5388 ff4096012d45ece8d35f65ebb0cf50ab "pdflatex"
-  ".output/main.bbl" 1797523841.97829 3056 60cf1ea8b251f7ef1cb5d2c857f397e7 "bibtex .output/main"
-  ".output/main.nav" 1797524064.93936 2979 96038c606a8c1ad7eafc08367072b764 "pdflatex"
-  ".output/main.out" 1797524064.93936 558 6479f11a209fc205bd4cf26c2388ba35 "pdflatex"
+  ".output/main.aux" 1797594598.79903 6686 6d0ad83973e4a28457e49046733f7f22 "pdflatex"
+  ".output/main.bbl" 1797594310.30913 3056 60cf1ea8b251f7ef1cb5d2c857f397e7 "bibtex .output/main"
+  ".output/main.nav" 1797594598.80003 3871 71e72ff1019e93e2f672fb4c7a3b41e7 "pdflatex"
+  ".output/main.out" 1797594598.80003 730 e6f5885d3625f38815b53d8c4839d42a "pdflatex"
   "/etc/texmf/web2c/texmf.cnf" 1732548902.53758 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" 1795180154.71393 367 73fe6d2910afe05d4ebb074ef8f2fc08 ""
+  "/home/fredrik/Documents/Master in Atmospheric Sciences Oceanography and Climate Physics Stockholm/Global Climate System (MO7003)/Snowball-Earth/Snowball_Earth_presentation/main.tex" 1797593823.12176 234 77ca9d89877fbb73b4811bda100d3dff ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -261,8 +266,8 @@
   "Other/Information.tex" 1795179714.00392 270 cbeec463c33ffb24359d81170b80fa72 ""
   "Other/Preamble.tex" 1797244761.66911 183 6d85fe3a5cefa61013e3f8f8a50f368d ""
   "Other/Title.tex" 1795178439.15091 1416 da3a397ca6a793133295dde88aba05c2 ""
-  "main.tex" 1795180154.71393 367 73fe6d2910afe05d4ebb074ef8f2fc08 ""
-  "slides.tex" 1797523838.52828 12038 76dc22ffd8ca1ae1d6d946207cdf3965 ""
+  "main.tex" 1797593823.12176 234 77ca9d89877fbb73b4811bda100d3dff ""
+  "slides.tex" 1797594325.67108 13072 f72538abae0f863a20657d6c834dbb27 ""
   (generated)
   ".output/main.aux"
   ".output/main.log"
